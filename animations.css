@@ -1,4 +1,4 @@
-/* ===== CINEMATIC ANIMATIONS ===== */
+/* ===== CINEMATIC ANIMATIONS — FUTURISTIC UPGRADE ===== */
 
 :root {
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
@@ -20,9 +20,9 @@
 
 .hero-title .word-inner {
   display: inline-block;
-  transform: translateY(100%);
+  transform: translateY(110%);
   opacity: 0;
-  transition: transform 0.8s var(--ease-out-expo), opacity 0.8s ease-out;
+  transition: transform 0.9s var(--ease-out-expo), opacity 0.7s ease-out;
 }
 
 .hero-title.visible .word-inner {
@@ -31,29 +31,27 @@
 }
 
 /* Stagger words */
-.hero-title .word:nth-child(1) .word-inner { transition-delay: 0.1s; }
-.hero-title .word:nth-child(2) .word-inner { transition-delay: 0.15s; }
-.hero-title .word:nth-child(3) .word-inner { transition-delay: 0.2s; }
-.hero-title .word:nth-child(5) .word-inner { transition-delay: 0.25s; }
-.hero-title .word:nth-child(6) .word-inner { transition-delay: 0.3s; }
-.hero-title .word:nth-child(7) .word-inner { transition-delay: 0.35s; }
-.hero-title .word:nth-child(8) .word-inner { transition-delay: 0.4s; }
+.hero-title .word:nth-child(1) .word-inner { transition-delay: 0.08s; }
+.hero-title .word:nth-child(2) .word-inner { transition-delay: 0.14s; }
+.hero-title .word:nth-child(3) .word-inner { transition-delay: 0.20s; }
+.hero-title .word:nth-child(5) .word-inner { transition-delay: 0.28s; }
+.hero-title .word:nth-child(6) .word-inner { transition-delay: 0.34s; }
+.hero-title .word:nth-child(7) .word-inner { transition-delay: 0.40s; }
+.hero-title .word:nth-child(8) .word-inner { transition-delay: 0.46s; }
 
 /* --- Stats Count-Up --- */
 .stat-counter::after {
   content: attr(data-suffix);
 }
 
-
-
+/* --- Sketch card transform origin --- */
 .sketch-card {
   transform-origin: center center;
 }
-/* Random rotation handled in JS for non-mobile */
 
 /* --- Lightbox FLIP classes --- */
 .lightbox-animating {
-  transition: transform 0.6s var(--ease-in-out-circ), opacity 0.4s ease;
+  transition: transform 0.5s var(--ease-in-out-circ), opacity 0.4s ease;
 }
 
 /* --- Device 3D Tilt --- */
@@ -63,18 +61,19 @@
 }
 
 .gear-device-visual img {
-  transition: transform 0.2s ease-out; /* Fast smooth follow */
+  transition: transform 0.2s ease-out;
   will-change: transform;
 }
 
+/* Mobile float animation for gear images */
 @media (max-width: 768px) {
-  /* Mobile breathing animation for gear */
   @keyframes floatBreathing {
     0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-10px) scale(1.02); }
+    50% { transform: translateY(-12px) scale(1.02); }
   }
-  .gear-device-visual img {
-    animation: floatBreathing 6s ease-in-out infinite;
+  .gear-device.visible .gear-device-visual img {
+    animation: floatBreathing 5s ease-in-out infinite;
+    animation-delay: 0.8s;
   }
 }
 
@@ -89,36 +88,53 @@
   z-index: 2;
 }
 
-/* Glow sweep */
-.connect-card-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.08) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.connect-card:hover .connect-card-glow {
-  opacity: 1;
-}
-
 /* Continuous float at rest */
 @keyframes subtleFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-5px); }
 }
+
 .connect-card-icon {
   animation: subtleFloat 4s ease-in-out infinite;
 }
 
-/* Mobile tap ripple/scale */
+/* Mobile tap scale */
 .connect-card:active {
   transform: scale(0.96);
   transition: transform 0.1s;
 }
 
-/* --- Accessibility --- */
+/* --- Edits CTA hover border glow pulse --- */
+@keyframes ctaBorderPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* --- Staggered sketch reveal --- */
+@keyframes sketchFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Shimmer sweep animation (used by gradient logo) --- */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --- Glow pulse for section labels --- */
+@keyframes labelGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.4)); }
+  50% { filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.6)); }
+}
+
+/* --- Accessibility: Respect reduced motion --- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -128,15 +144,27 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  
+
   .hero-title .word-inner,
   .reveal {
     opacity: 0;
     transform: none;
-    transition: opacity 0.5s ease !important;
+    transition: opacity 0.4s ease !important;
   }
+
   .hero-title.visible .word-inner,
   .reveal.visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Ensure scroll progress still works visually */
+  .scroll-progress {
+    transition: none !important;
+  }
+
+  /* Gear device float disabled */
+  .gear-device-visual img {
+    animation: none !important;
+  }
 }
