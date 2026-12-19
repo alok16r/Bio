@@ -737,61 +737,154 @@
     counters.forEach(c => observer.observe(c));
   }
 
-  // ===== DEVICE 3D TILT (desktop only) =====
+  // ===== DEVICE 3D TILT (Desktop fine pointers only) =====
   function setupDeviceTilt() {
-    if (isMobile || prefersReducedMotion) return;
-    const visuals = document.querySelectorAll('.gear-device-visual');
+    if (!isFinePointer || prefersReducedMotion) return;
+    const visual = document.getElementById('gearVisual');
+    const target = document.getElementById('gearTiltTarget');
+    if (!visual || !target) return;
 
-    visuals.forEach(visual => {
-      const img = visual.querySelector('img');
-      if (!img) return;
+    visual.addEventListener('mouseenter', () => {
+      target.classList.add('is-tilting');
+    });
 
-      visual.addEventListener('mousemove', (e) => {
-        const rect = visual.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    visual.addEventListener('mousemove', (e) => {
+      const rect = visual.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      const rotateX = (-ny * 6.5).toFixed(2);
+      const rotateY = (nx * 6.5).toFixed(2);
+      target.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
-
-        img.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.06)`;
-      });
-
-      visual.addEventListener('mouseleave', () => {
-        img.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-      });
+    visual.addEventListener('mouseleave', () => {
+      target.classList.remove('is-tilting');
+      target.style.transform = '';
     });
   }
 
-  // ===== MAGNETIC CONNECT BUTTONS =====
-  function setupMagneticConnect() {
-    if (isMobile || prefersReducedMotion) return;
-    const cards = document.querySelectorAll('.connect-card');
+  // ===== MAGNETIC INTERACTIONS (Fine pointers only) =====
+  function setupMagneticElements() {
+    if (!isFinePointer || prefersReducedMotion) return;
 
-    cards.forEach(card => {
+    const connectCards = document.querySelectorAll('.connect-card');
+    connectCards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const pullX = (x - centerX) * 0.08;
-        const pullY = (y - centerY) * 0.08;
-
-        card.style.transform = `translate(${pullX}px, ${pullY}px)`;
+        card.style.setProperty('--mouse-x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--mouse-y', `${y.toFixed(1)}px`);
+        const pullX = ((x - rect.width / 2) * 0.05).toFixed(1);
+        const pullY = ((y - rect.height / 2) * 0.05 - 4).toFixed(1);
+        card.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`;
       });
-
       card.addEventListener('mouseleave', () => {
-        card.style.transform = 'translate(0px, 0px)';
+        card.style.transform = '';
       });
     });
+
+    const iconBtns = document.querySelectorAll('.nav-icon-link, .footer-icon-link');
+    iconBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const pullX = ((e.clientX - rect.left - rect.width / 2) * 0.22).toFixed(1);
+        const pullY = ((e.clientY - rect.top - rect.height / 2) * 0.22).toFixed(1);
+        btn.style.transform = `translate3d(${pullX}px, ${pullY}px, 0)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // ===== MINIMAL CUSTOM CURSOR (Fine pointers only) =====
+  function setupCustomCursor() {
+    if (!isFinePointer || prefersReducedMotion) return;
+    const cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursor);
+
+    let targetX = -100;
+    let targetY = -100;
+    let curX = -100;
+    let curY = -100;
+    let rafId = null;
+
+    function tick() {
+      curX += (targetX - curX) * 0.22;
+      curY += (targetY - curY) * 0.22;
+      cursor.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - curX) > 0.2 || Math.abs(targetY - curY) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      cursor.classList.add('is-visible');
+      if (rafId === null) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.classList.remove('is-visible');
+    });
+
+    document.addEventListener('mouseover', (e) => {
+      const interactive = e.target.closest('a, button, .sketch-card');
+      cursor.classList.toggle('is-active', Boolean(interactive));
+    }, { passive: true });
+  }
+
+  // ===== IN-APP BROWSER DISMISSIBLE BANNER =====
+  function setupInAppBanner() {
+    const banner = document.getElementById('inAppBanner');
+    if (!banner) return;
+
+    const ua = navigator.userAgent || navigator.vendor || '';
+    const isInApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|Snapchat|TikTok|BytedanceWebview/i.test(ua);
+    const dismissed = (() => {
+      try { return sessionStorage.getItem('inapp_banner_dismissed') === '1'; } catch (e) { return false; }
+    })();
+
+    if (!isInApp || dismissed) {
+      banner.remove();
+      return;
+    }
+
+    banner.hidden = false;
+    requestAnimationFrame(() => banner.classList.add('is-visible'));
+
+    const openBtn = document.getElementById('inAppOpenBtn');
+    const closeBtn = document.getElementById('inAppCloseBtn');
+    const descEl = document.getElementById('inAppBannerDesc');
+
+    if (openBtn) {
+      openBtn.addEventListener('click', () => {
+        const currentUrl = window.location.href;
+        if (/Android/i.test(ua)) {
+          const clean = currentUrl.replace(/^https?:\/\//, '');
+          window.location.href = `intent://${clean}#Intent;scheme=https;action=android.intent.action.VIEW;end`;
+          setTimeout(() => {
+            if (descEl) descEl.textContent = 'Tap ⋮ (top right) → Open in browser.';
+          }, 700);
+        } else {
+          if (descEl) descEl.textContent = 'Tap ••• or the Safari icon to open in your browser.';
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        banner.classList.remove('is-visible');
+        try { sessionStorage.setItem('inapp_banner_dismissed', '1'); } catch (e) {}
+        setTimeout(() => { banner.hidden = true; }, 350);
+      });
+    }
   }
 
   // ===== EDITS CTA POINTER SPOTLIGHT (Fine pointers only) =====
@@ -846,8 +939,10 @@
   // Cinematic additions
   setupStatCounters();
   setupDeviceTilt();
-  setupMagneticConnect();
+  setupMagneticElements();
+  setupCustomCursor();
   setupEditsCTAGlow();
   setupActiveNavLinks();
+  setupInAppBanner();
 
 })();

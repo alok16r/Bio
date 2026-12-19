@@ -66,84 +66,16 @@
   transform-origin: center center;
 }
 
-/* --- Device 3D Tilt --- */
-.gear-device-visual {
-  perspective: 1000px;
-  transform-style: preserve-3d;
+/* --- Mobile Gentle Float for Laptop Showcase (touch / small screens only) --- */
+@keyframes laptopFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 
-.gear-device-visual img {
-  transition: transform 0.2s ease-out;
-  will-change: transform;
-}
-
-/* Mobile float animation for gear images */
-@media (max-width: 768px) {
-  @keyframes floatBreathing {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-12px) scale(1.02); }
+@media (hover: none), (max-width: 768px) {
+  .gear-device.visible .gear-img-frame {
+    animation: laptopFloat 5.2s ease-in-out 0.9s infinite;
   }
-  .gear-device.visible .gear-device-visual img {
-    animation: floatBreathing 5s ease-in-out infinite;
-    animation-delay: 0.8s;
-  }
-}
-
-/* --- Let's Connect Magnetic --- */
-.connect-card {
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: transform;
-}
-
-.connect-card:hover {
-  z-index: 2;
-}
-
-/* Continuous float at rest */
-@keyframes subtleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-.connect-card-icon {
-  animation: subtleFloat 4s ease-in-out infinite;
-}
-
-/* Mobile tap scale */
-.connect-card:active {
-  transform: scale(0.96);
-  transition: transform 0.1s;
-}
-
-/* --- Edits CTA hover border glow pulse --- */
-@keyframes ctaBorderPulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
-}
-
-/* --- Staggered sketch reveal --- */
-@keyframes sketchFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* --- Shimmer sweep animation (used by gradient logo) --- */
-@keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-/* --- Glow pulse for section labels --- */
-@keyframes labelGlow {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.4)); }
-  50% { filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.6)); }
 }
 
 /* --- Accessibility: Respect reduced motion --- */
@@ -161,10 +93,18 @@
   .hero-enter,
   .reveal,
   .sketch-card,
-  .journey-step {
+  .journey-step,
+  .gear-device,
+  .gear-img-frame,
+  .gear-chip,
+  .connect-card {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+  }
+
+  .gear-glow {
+    opacity: 1 !important;
   }
 
   .sketch-card img {
@@ -173,7 +113,8 @@
     transform: none !important;
   }
 
-  .sketch-card::before {
+  .sketch-card::before,
+  .custom-cursor {
     display: none !important;
   }
 
@@ -181,13 +122,7 @@
     transform: scaleY(1) !important;
   }
 
-  /* Ensure scroll progress still works visually */
   .scroll-progress {
     transition: none !important;
-  }
-
-  /* Gear device float disabled */
-  .gear-device-visual img {
-    animation: none !important;
   }
 }
