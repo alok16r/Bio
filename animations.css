@@ -1,43 +1,60 @@
-/* ===== CINEMATIC ANIMATIONS — FUTURISTIC UPGRADE ===== */
-
-:root {
-  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+/* ===== CINEMATIC ANIMATIONS ===== */
 
 /* --- Utility --- */
 .will-change-transform {
   will-change: transform, opacity;
 }
 
-/* --- Hero Word Reveal --- */
+/* --- Hero Staggered Reveal --- */
 .hero-title .word {
   display: inline-block;
   overflow: hidden;
-  vertical-align: top;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .hero-title .word-inner {
   display: inline-block;
-  transform: translateY(110%);
+  transform: translateY(105%);
   opacity: 0;
-  transition: transform 0.9s var(--ease-out-expo), opacity 0.7s ease-out;
+  transition: transform 0.85s var(--ease-out-expo), opacity 0.6s ease-out;
+  transition-delay: calc(var(--w, 0) * 55ms + 60ms);
 }
 
-.hero-title.visible .word-inner {
+.hero-title.is-revealed .word-inner {
   transform: translateY(0);
   opacity: 1;
 }
 
-/* Stagger words */
-.hero-title .word:nth-child(1) .word-inner { transition-delay: 0.08s; }
-.hero-title .word:nth-child(2) .word-inner { transition-delay: 0.14s; }
-.hero-title .word:nth-child(3) .word-inner { transition-delay: 0.20s; }
-.hero-title .word:nth-child(5) .word-inner { transition-delay: 0.28s; }
-.hero-title .word:nth-child(6) .word-inner { transition-delay: 0.34s; }
-.hero-title .word:nth-child(7) .word-inner { transition-delay: 0.40s; }
-.hero-title .word:nth-child(8) .word-inner { transition-delay: 0.46s; }
+.hero-enter {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  transition-delay: calc(var(--d, 0) * 110ms + 120ms);
+}
+
+.hero-enter.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.75); }
+}
+
+@keyframes scrollCueDrop {
+  0% { transform: translateY(-100%); opacity: 0; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(300%); opacity: 0; }
+}
+
+@keyframes skeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
 
 /* --- Stats Count-Up --- */
 .stat-counter::after {
@@ -47,11 +64,6 @@
 /* --- Sketch card transform origin --- */
 .sketch-card {
   transform-origin: center center;
-}
-
-/* --- Lightbox FLIP classes --- */
-.lightbox-animating {
-  transition: transform 0.5s var(--ease-in-out-circ), opacity 0.4s ease;
 }
 
 /* --- Device 3D Tilt --- */
@@ -146,16 +158,27 @@
   }
 
   .hero-title .word-inner,
-  .reveal {
-    opacity: 0;
-    transform: none;
-    transition: opacity 0.4s ease !important;
+  .hero-enter,
+  .reveal,
+  .sketch-card,
+  .journey-step {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 
-  .hero-title.visible .word-inner,
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
+  .sketch-card img {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .sketch-card::before {
+    display: none !important;
+  }
+
+  .journey-progress-line {
+    transform: scaleY(1) !important;
   }
 
   /* Ensure scroll progress still works visually */
