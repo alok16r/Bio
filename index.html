@@ -225,45 +225,85 @@
         <h2 class="section-title">A bit about <em>what I do</em></h2>
       </div>
 
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            Started editing with screen recordings on <strong>XRecorder</strong>, then moved through <strong>KineMaster</strong>, <strong>Vita</strong>, and <strong>CapCut</strong>. Today, I work in <strong>DaVinci Resolve</strong>. After <strong>500+ videos</strong> and <strong>5M+ views</strong>, I'm still creating, learning, and pushing forward.
-          </p>
-          <p>
-            Sketching is the quieter side. When something catches my eye, I put it on paper.
-            Two different kinds of creativity, I love both equally.
-          </p>
+      <div class="about-bio reveal">
+        <p>
+          Started editing with screen recordings on <strong>XRecorder</strong>, then moved through <strong>KineMaster</strong>, <strong>Vita</strong>, and <strong>CapCut</strong>. Today, I work in <strong>DaVinci Resolve</strong>. After <strong>500+ videos</strong> and <strong>5M+ views</strong>, I'm still creating, learning, and pushing forward.
+        </p>
+        <p>
+          Sketching is the quieter side. When something catches my eye, I put it on paper.
+          Two different kinds of creativity, I love both equally.
+        </p>
+      </div>
+
+      <!-- NLE-style Editing Journey Timeline with Scroll Playhead -->
+      <div class="nle-panel reveal reveal-delay-1" id="nlePanel" aria-label="My editing journey timeline">
+        <div class="nle-topbar">
+          <span class="nle-track-tag"><span class="nle-dot" aria-hidden="true"></span>V1 · EDITING JOURNEY</span>
+          <span class="nle-range" aria-hidden="true">01 XRECORDER → 05 DAVINCI RESOLVE</span>
         </div>
 
-        <div class="journey reveal reveal-delay-1" id="journeySection">
-          <div class="journey-title">✦ My Editing Journey</div>
-          <ol class="journey-timeline" id="journeyTimeline">
-            <li class="journey-track" aria-hidden="true"><span class="journey-progress-line" id="journeyProgressLine"></span></li>
-            <li class="journey-step" data-step="0">
-              <span class="journey-node" aria-hidden="true"></span>
-              <div class="journey-step-head"><span class="journey-step-num">01</span><span class="journey-step-name">XRecorder</span></div>
-              <p class="journey-step-note">Where it all started</p>
+        <div class="nle-viewport" id="nleViewport">
+          <div class="nle-rail" aria-hidden="true">
+            <span class="nle-rail-fill" id="nleRailFill"></span>
+          </div>
+          <div class="nle-playhead" id="nlePlayhead" aria-hidden="true">
+            <span class="nle-playhead-cap"></span>
+            <span class="nle-playhead-line"></span>
+          </div>
+
+          <ol class="nle-clips" id="nleClips">
+            <li class="nle-clip" data-step="0">
+              <div class="nle-clip-meta">
+                <span class="nle-clip-tc">00:01</span>
+                <span class="nle-clip-node" aria-hidden="true"></span>
+              </div>
+              <div class="nle-clip-card">
+                <h3 class="nle-clip-name">XRecorder</h3>
+                <p class="nle-clip-note">Where it all started</p>
+              </div>
             </li>
-            <li class="journey-step" data-step="1">
-              <span class="journey-node" aria-hidden="true"></span>
-              <div class="journey-step-head"><span class="journey-step-num">02</span><span class="journey-step-name">KineMaster</span></div>
-              <p class="journey-step-note">Learning the basics</p>
+            <li class="nle-clip" data-step="1">
+              <div class="nle-clip-meta">
+                <span class="nle-clip-tc">00:02</span>
+                <span class="nle-clip-node" aria-hidden="true"></span>
+              </div>
+              <div class="nle-clip-card">
+                <h3 class="nle-clip-name">KineMaster</h3>
+                <p class="nle-clip-note">Learning the basics</p>
+              </div>
             </li>
-            <li class="journey-step" data-step="2">
-              <span class="journey-node" aria-hidden="true"></span>
-              <div class="journey-step-head"><span class="journey-step-num">03</span><span class="journey-step-name">Vita</span></div>
-              <p class="journey-step-note">Quick edits for YT Shorts</p>
+            <li class="nle-clip" data-step="2">
+              <div class="nle-clip-meta">
+                <span class="nle-clip-tc">00:03</span>
+                <span class="nle-clip-node" aria-hidden="true"></span>
+              </div>
+              <div class="nle-clip-card">
+                <h3 class="nle-clip-name">Vita</h3>
+                <p class="nle-clip-note">Quick edits for YT Shorts</p>
+              </div>
             </li>
-            <li class="journey-step" data-step="3">
-              <span class="journey-node" aria-hidden="true"></span>
-              <div class="journey-step-head"><span class="journey-step-num">04</span><span class="journey-step-name">CapCut</span></div>
-              <p class="journey-step-note">Best Upgrade</p>
+            <li class="nle-clip" data-step="3">
+              <div class="nle-clip-meta">
+                <span class="nle-clip-tc">00:04</span>
+                <span class="nle-clip-node" aria-hidden="true"></span>
+              </div>
+              <div class="nle-clip-card">
+                <h3 class="nle-clip-name">CapCut</h3>
+                <p class="nle-clip-note">Best Upgrade</p>
+              </div>
             </li>
-            <li class="journey-step journey-step--current" data-step="4">
-              <span class="journey-node" aria-hidden="true"></span>
-              <div class="journey-step-head"><span class="journey-step-num">05</span><span class="journey-step-name">DaVinci Resolve</span><span class="journey-badge">Current</span></div>
-              <p class="journey-step-note">Now this is the real deal</p>
+            <li class="nle-clip nle-clip--current" data-step="4">
+              <div class="nle-clip-meta">
+                <span class="nle-clip-tc">00:05</span>
+                <span class="nle-clip-node" aria-hidden="true"></span>
+              </div>
+              <div class="nle-clip-card">
+                <div class="nle-clip-head">
+                  <h3 class="nle-clip-name">DaVinci Resolve</h3>
+                  <span class="nle-badge">Current</span>
+                </div>
+                <p class="nle-clip-note">Now this is the real deal</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -282,19 +322,26 @@
         <h2 class="section-title">Watch my <em>edits</em></h2>
       </div>
 
-      <div class="reveal reveal-delay-1">
-        <a href="https://drive.google.com/drive/folders/1g75Nh6wqpluvCFHSdzymWoYUgRKGTG16" target="_blank" rel="noopener noreferrer" class="edits-cta-card" id="editsCta">
-          <div class="edits-cta-icon-ring" aria-hidden="true">
-            <svg class="edits-cta-play-icon" viewBox="0 0 24 24" fill="none"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
-          </div>
-          <div class="edits-cta-content">
-            <span class="edits-cta-eyebrow">Google Drive Archive</span>
-            <span class="edits-cta-heading">Watch My Edits</span>
-            <span class="edits-cta-subtitle">See more of my editing work.</span>
-          </div>
-          <span class="edits-cta-btn">
-            <span>Open Drive</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      <div class="edits-stage reveal reveal-delay-1">
+        <a href="https://drive.google.com/drive/folders/1g75Nh6wqpluvCFHSdzymWoYUgRKGTG16" target="_blank" rel="noopener noreferrer" class="edits-cta-shell spotlight-card" id="editsCta">
+          <span class="edits-border-flow" aria-hidden="true"></span>
+          <span class="edits-cta-inner">
+            <span class="edits-shine" aria-hidden="true"></span>
+            <span class="spotlight-glow" aria-hidden="true"></span>
+            <span class="edits-cta-visual" aria-hidden="true">
+              <span class="edits-play-ring">
+                <svg class="edits-play-icon" viewBox="0 0 24 24" fill="none"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+              </span>
+            </span>
+            <span class="edits-cta-content">
+              <span class="edits-cta-eyebrow">GOOGLE DRIVE · 500+ VIDEOS</span>
+              <span class="edits-cta-heading">Watch My Edits</span>
+              <span class="edits-cta-subtitle">See more of my editing work.</span>
+            </span>
+            <span class="edits-cta-btn">
+              <span>Open Drive</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
           </span>
         </a>
       </div>
@@ -312,35 +359,43 @@
         <h2 class="section-title">Things I've <em>drawn</em></h2>
       </div>
 
-      <div class="sketches-grid" id="sketchesGrid">
-        <button type="button" class="sketch-card sketch-card--new" data-index="0" aria-label="View newest sketch: Doctor Doom ink drawing (1 of 25)">
-          <span class="sketch-badge" aria-hidden="true">New</span>
-          <picture><source type="image/webp" srcset="Sketchs/thumbs/sketch-2026-12-19.webp"><img src="Sketchs/thumbs/sketch-2026-12-19.jpg" data-full-webp="Sketchs/full/sketch-2026-12-19.webp" data-full-jpg="Sketchs/full/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="600" height="786" loading="lazy" decoding="async"></picture>
-        </button>
-        <button type="button" class="sketch-card" data-index="1" aria-label="View sketch 2 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182625.webp"><img src="Sketchs/thumbs/IMG_20260914_182625.jpg" data-full-webp="Sketchs/full/IMG_20260914_182625.webp" data-full-jpg="Sketchs/full/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="600" height="461" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="2" aria-label="View sketch 3 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182603.webp"><img src="Sketchs/thumbs/IMG_20260914_182603.jpg" data-full-webp="Sketchs/full/IMG_20260914_182603.webp" data-full-jpg="Sketchs/full/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="600" height="572" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="3" aria-label="View sketch 4 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_181804.webp"><img src="Sketchs/thumbs/IMG_20260914_181804.jpg" data-full-webp="Sketchs/full/IMG_20260914_181804.webp" data-full-jpg="Sketchs/full/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="600" height="656" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="4" aria-label="View sketch 5 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260915_222841.webp"><img src="Sketchs/thumbs/IMG_20260915_222841.jpg" data-full-webp="Sketchs/full/IMG_20260915_222841.webp" data-full-jpg="Sketchs/full/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="5" aria-label="View sketch 6 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260516_204227.webp"><img src="Sketchs/thumbs/IMG_20260516_204227.jpg" data-full-webp="Sketchs/full/IMG_20260516_204227.webp" data-full-jpg="Sketchs/full/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="600" height="549" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="6" aria-label="View sketch 7 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231609_646.webp"><img src="Sketchs/thumbs/IMG_20260513_231609_646.jpg" data-full-webp="Sketchs/full/IMG_20260513_231609_646.webp" data-full-jpg="Sketchs/full/IMG_20260513_231609_646.jpg" alt="Hand-drawn pencil sketch 7 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="7" aria-label="View sketch 8 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231401_096.webp"><img src="Sketchs/thumbs/IMG_20260513_231401_096.jpg" data-full-webp="Sketchs/full/IMG_20260513_231401_096.webp" data-full-jpg="Sketchs/full/IMG_20260513_231401_096.jpg" alt="Hand-drawn pencil sketch 8 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="8" aria-label="View sketch 9 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260512_181804.webp"><img src="Sketchs/thumbs/IMG_20260512_181804.jpg" data-full-webp="Sketchs/full/IMG_20260512_181804.webp" data-full-jpg="Sketchs/full/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="9" aria-label="View sketch 10 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_215423.webp"><img src="Sketchs/thumbs/IMG_20260504_215423.jpg" data-full-webp="Sketchs/full/IMG_20260504_215423.webp" data-full-jpg="Sketchs/full/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="600" height="441" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="10" aria-label="View sketch 11 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_171132.webp"><img src="Sketchs/thumbs/IMG_20260504_171132.jpg" data-full-webp="Sketchs/full/IMG_20260504_171132.webp" data-full-jpg="Sketchs/full/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="600" height="659" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="11" aria-label="View sketch 12 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260502130015.webp"><img src="Sketchs/thumbs/IMG20260502130015.jpg" data-full-webp="Sketchs/full/IMG20260502130015.webp" data-full-jpg="Sketchs/full/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="12" aria-label="View sketch 13 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260423_221858.webp"><img src="Sketchs/thumbs/IMG_20260423_221858.jpg" data-full-webp="Sketchs/full/IMG_20260423_221858.webp" data-full-jpg="Sketchs/full/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="600" height="633" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="13" aria-label="View sketch 14 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260420_210725.webp"><img src="Sketchs/thumbs/IMG_20260420_210725.jpg" data-full-webp="Sketchs/full/IMG_20260420_210725.webp" data-full-jpg="Sketchs/full/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="600" height="637" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="14" aria-label="View sketch 15 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260414_170052.webp"><img src="Sketchs/thumbs/IMG_20260414_170052.jpg" data-full-webp="Sketchs/full/IMG_20260414_170052.webp" data-full-jpg="Sketchs/full/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="600" height="589" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="15" aria-label="View sketch 16 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260410_110602.webp"><img src="Sketchs/thumbs/IMG_20260410_110602.jpg" data-full-webp="Sketchs/full/IMG_20260410_110602.webp" data-full-jpg="Sketchs/full/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="600" height="798" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="16" aria-label="View sketch 17 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260408_213535.webp"><img src="Sketchs/thumbs/IMG_20260408_213535.jpg" data-full-webp="Sketchs/full/IMG_20260408_213535.webp" data-full-jpg="Sketchs/full/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="600" height="718" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="17" aria-label="View sketch 18 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_210240.webp"><img src="Sketchs/thumbs/IMG_20260404_210240.jpg" data-full-webp="Sketchs/full/IMG_20260404_210240.webp" data-full-jpg="Sketchs/full/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="600" height="634" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="18" aria-label="View sketch 19 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_204401.webp"><img src="Sketchs/thumbs/IMG_20260404_204401.jpg" data-full-webp="Sketchs/full/IMG_20260404_204401.webp" data-full-jpg="Sketchs/full/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="600" height="641" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="19" aria-label="View sketch 20 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260401_231011.webp"><img src="Sketchs/thumbs/IMG_20260401_231011.jpg" data-full-webp="Sketchs/full/IMG_20260401_231011.webp" data-full-jpg="Sketchs/full/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="20" aria-label="View sketch 21 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260302_015250.webp"><img src="Sketchs/thumbs/IMG_20260302_015250.jpg" data-full-webp="Sketchs/full/IMG_20260302_015250.webp" data-full-jpg="Sketchs/full/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="600" height="623" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="21" aria-label="View sketch 22 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260320230709.webp"><img src="Sketchs/thumbs/IMG20260320230709.jpg" data-full-webp="Sketchs/full/IMG20260320230709.webp" data-full-jpg="Sketchs/full/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="600" height="728" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="22" aria-label="View sketch 23 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260304225316.webp"><img src="Sketchs/thumbs/IMG20260304225316.jpg" data-full-webp="Sketchs/full/IMG20260304225316.webp" data-full-jpg="Sketchs/full/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="23" aria-label="View sketch 24 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/20260216_134549.webp"><img src="Sketchs/thumbs/20260216_134549.jpg" data-full-webp="Sketchs/full/20260216_134549.webp" data-full-jpg="Sketchs/full/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="600" height="432" loading="lazy" decoding="async"></picture></button>
-        <button type="button" class="sketch-card" data-index="24" aria-label="View sketch 25 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260110_225734_178.webp"><img src="Sketchs/thumbs/IMG_20260110_225734_178.jpg" data-full-webp="Sketchs/full/IMG_20260110_225734_178.webp" data-full-jpg="Sketchs/full/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="600" height="702" loading="lazy" decoding="async"></picture></button>
+      <div class="sketch-board">
+        <div class="sketch-board-bar" aria-hidden="true">
+          <span>CONTACT SHEET · 25 FRAMES</span>
+          <span>TAP ANY FRAME TO INSPECT</span>
+        </div>
+        <div class="sketches-grid" id="sketchesGrid">
+          <button type="button" class="sketch-card sketch-card--new" data-index="0" style="--tilt:-0.9deg" aria-label="View newest sketch: Doctor Doom ink drawing (1 of 25)">
+            <span class="sketch-badge" aria-hidden="true">New</span>
+            <span class="frame-marks" aria-hidden="true"></span>
+            <picture><source type="image/webp" srcset="Sketchs/thumbs/sketch-2026-12-19.webp"><img src="Sketchs/thumbs/sketch-2026-12-19.jpg" data-full-webp="Sketchs/full/sketch-2026-12-19.webp" data-full-jpg="Sketchs/full/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="600" height="786" loading="lazy" decoding="async"></picture>
+            <span class="sketch-frame-no" aria-hidden="true">01</span>
+          </button>
+          <button type="button" class="sketch-card" data-index="1" style="--tilt:0.8deg" aria-label="View sketch 2 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182625.webp"><img src="Sketchs/thumbs/IMG_20260914_182625.jpg" data-full-webp="Sketchs/full/IMG_20260914_182625.webp" data-full-jpg="Sketchs/full/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="600" height="461" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">02</span></button>
+          <button type="button" class="sketch-card" data-index="2" style="--tilt:-0.7deg" aria-label="View sketch 3 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182603.webp"><img src="Sketchs/thumbs/IMG_20260914_182603.jpg" data-full-webp="Sketchs/full/IMG_20260914_182603.webp" data-full-jpg="Sketchs/full/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="600" height="572" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">03</span></button>
+          <button type="button" class="sketch-card" data-index="3" style="--tilt:1deg" aria-label="View sketch 4 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_181804.webp"><img src="Sketchs/thumbs/IMG_20260914_181804.jpg" data-full-webp="Sketchs/full/IMG_20260914_181804.webp" data-full-jpg="Sketchs/full/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="600" height="656" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">04</span></button>
+          <button type="button" class="sketch-card" data-index="4" style="--tilt:-0.8deg" aria-label="View sketch 5 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260915_222841.webp"><img src="Sketchs/thumbs/IMG_20260915_222841.jpg" data-full-webp="Sketchs/full/IMG_20260915_222841.webp" data-full-jpg="Sketchs/full/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">05</span></button>
+          <button type="button" class="sketch-card" data-index="5" style="--tilt:0.7deg" aria-label="View sketch 6 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260516_204227.webp"><img src="Sketchs/thumbs/IMG_20260516_204227.jpg" data-full-webp="Sketchs/full/IMG_20260516_204227.webp" data-full-jpg="Sketchs/full/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="600" height="549" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">06</span></button>
+          <button type="button" class="sketch-card" data-index="6" style="--tilt:-0.9deg" aria-label="View sketch 7 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231609_646.webp"><img src="Sketchs/thumbs/IMG_20260513_231609_646.jpg" data-full-webp="Sketchs/full/IMG_20260513_231609_646.webp" data-full-jpg="Sketchs/full/IMG_20260513_231609_646.jpg" alt="Hand-drawn pencil sketch 7 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">07</span></button>
+          <button type="button" class="sketch-card" data-index="7" style="--tilt:0.9deg" aria-label="View sketch 8 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231401_096.webp"><img src="Sketchs/thumbs/IMG_20260513_231401_096.jpg" data-full-webp="Sketchs/full/IMG_20260513_231401_096.webp" data-full-jpg="Sketchs/full/IMG_20260513_231401_096.jpg" alt="Hand-drawn pencil sketch 8 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">08</span></button>
+          <button type="button" class="sketch-card" data-index="8" style="--tilt:-0.7deg" aria-label="View sketch 9 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260512_181804.webp"><img src="Sketchs/thumbs/IMG_20260512_181804.jpg" data-full-webp="Sketchs/full/IMG_20260512_181804.webp" data-full-jpg="Sketchs/full/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">09</span></button>
+          <button type="button" class="sketch-card" data-index="9" style="--tilt:0.8deg" aria-label="View sketch 10 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_215423.webp"><img src="Sketchs/thumbs/IMG_20260504_215423.jpg" data-full-webp="Sketchs/full/IMG_20260504_215423.webp" data-full-jpg="Sketchs/full/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="600" height="441" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">10</span></button>
+          <button type="button" class="sketch-card" data-index="10" style="--tilt:-0.8deg" aria-label="View sketch 11 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_171132.webp"><img src="Sketchs/thumbs/IMG_20260504_171132.jpg" data-full-webp="Sketchs/full/IMG_20260504_171132.webp" data-full-jpg="Sketchs/full/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="600" height="659" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">11</span></button>
+          <button type="button" class="sketch-card" data-index="11" style="--tilt:0.9deg" aria-label="View sketch 12 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260502130015.webp"><img src="Sketchs/thumbs/IMG20260502130015.jpg" data-full-webp="Sketchs/full/IMG20260502130015.webp" data-full-jpg="Sketchs/full/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">12</span></button>
+          <button type="button" class="sketch-card" data-index="12" style="--tilt:-0.7deg" aria-label="View sketch 13 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260423_221858.webp"><img src="Sketchs/thumbs/IMG_20260423_221858.jpg" data-full-webp="Sketchs/full/IMG_20260423_221858.webp" data-full-jpg="Sketchs/full/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="600" height="633" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">13</span></button>
+          <button type="button" class="sketch-card" data-index="13" style="--tilt:0.8deg" aria-label="View sketch 14 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260420_210725.webp"><img src="Sketchs/thumbs/IMG_20260420_210725.jpg" data-full-webp="Sketchs/full/IMG_20260420_210725.webp" data-full-jpg="Sketchs/full/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="600" height="637" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">14</span></button>
+          <button type="button" class="sketch-card" data-index="14" style="--tilt:-0.9deg" aria-label="View sketch 15 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260414_170052.webp"><img src="Sketchs/thumbs/IMG_20260414_170052.jpg" data-full-webp="Sketchs/full/IMG_20260414_170052.webp" data-full-jpg="Sketchs/full/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="600" height="589" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">15</span></button>
+          <button type="button" class="sketch-card" data-index="15" style="--tilt:0.7deg" aria-label="View sketch 16 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260410_110602.webp"><img src="Sketchs/thumbs/IMG_20260410_110602.jpg" data-full-webp="Sketchs/full/IMG_20260410_110602.webp" data-full-jpg="Sketchs/full/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="600" height="798" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">16</span></button>
+          <button type="button" class="sketch-card" data-index="16" style="--tilt:-0.8deg" aria-label="View sketch 17 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260408_213535.webp"><img src="Sketchs/thumbs/IMG_20260408_213535.jpg" data-full-webp="Sketchs/full/IMG_20260408_213535.webp" data-full-jpg="Sketchs/full/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="600" height="718" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">17</span></button>
+          <button type="button" class="sketch-card" data-index="17" style="--tilt:0.9deg" aria-label="View sketch 18 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_210240.webp"><img src="Sketchs/thumbs/IMG_20260404_210240.jpg" data-full-webp="Sketchs/full/IMG_20260404_210240.webp" data-full-jpg="Sketchs/full/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="600" height="634" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">18</span></button>
+          <button type="button" class="sketch-card" data-index="18" style="--tilt:-0.7deg" aria-label="View sketch 19 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_204401.webp"><img src="Sketchs/thumbs/IMG_20260404_204401.jpg" data-full-webp="Sketchs/full/IMG_20260404_204401.webp" data-full-jpg="Sketchs/full/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="600" height="641" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">19</span></button>
+          <button type="button" class="sketch-card" data-index="19" style="--tilt:0.8deg" aria-label="View sketch 20 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260401_231011.webp"><img src="Sketchs/thumbs/IMG_20260401_231011.jpg" data-full-webp="Sketchs/full/IMG_20260401_231011.webp" data-full-jpg="Sketchs/full/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">20</span></button>
+          <button type="button" class="sketch-card" data-index="20" style="--tilt:-0.9deg" aria-label="View sketch 21 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260302_015250.webp"><img src="Sketchs/thumbs/IMG_20260302_015250.jpg" data-full-webp="Sketchs/full/IMG_20260302_015250.webp" data-full-jpg="Sketchs/full/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="600" height="623" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">21</span></button>
+          <button type="button" class="sketch-card" data-index="21" style="--tilt:0.7deg" aria-label="View sketch 22 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260320230709.webp"><img src="Sketchs/thumbs/IMG20260320230709.jpg" data-full-webp="Sketchs/full/IMG20260320230709.webp" data-full-jpg="Sketchs/full/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="600" height="728" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">22</span></button>
+          <button type="button" class="sketch-card" data-index="22" style="--tilt:-0.8deg" aria-label="View sketch 23 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260304225316.webp"><img src="Sketchs/thumbs/IMG20260304225316.jpg" data-full-webp="Sketchs/full/IMG20260304225316.webp" data-full-jpg="Sketchs/full/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">23</span></button>
+          <button type="button" class="sketch-card" data-index="23" style="--tilt:0.8deg" aria-label="View sketch 24 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/20260216_134549.webp"><img src="Sketchs/thumbs/20260216_134549.jpg" data-full-webp="Sketchs/full/20260216_134549.webp" data-full-jpg="Sketchs/full/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="600" height="432" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">24</span></button>
+          <button type="button" class="sketch-card" data-index="24" style="--tilt:-0.7deg" aria-label="View sketch 25 of 25"><span class="frame-marks" aria-hidden="true"></span><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260110_225734_178.webp"><img src="Sketchs/thumbs/IMG_20260110_225734_178.jpg" data-full-webp="Sketchs/full/IMG_20260110_225734_178.webp" data-full-jpg="Sketchs/full/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="600" height="702" loading="lazy" decoding="async"></picture><span class="sketch-frame-no" aria-hidden="true">25</span></button>
+        </div>
       </div>
     </section>
 
@@ -368,6 +423,7 @@
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next sketch">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
       </button>
+      <div class="lightbox-hint" aria-hidden="true">DOUBLE-TAP OR PINCH TO ZOOM · SWIPE TO NAVIGATE</div>
     </div>
 
     <!-- ===== 00:04 / GEAR ===== -->
@@ -382,27 +438,30 @@
         <h2 class="section-title">What I use <em>every day</em></h2>
       </div>
 
-      <div class="gear-showcase reveal">
-        <article class="gear-device" id="gearShowcase">
+      <div class="gear-showcase">
+        <article class="gear-device spotlight-card reveal" id="gearShowcase">
+          <span class="spotlight-glow" aria-hidden="true"></span>
           <div class="gear-header">
-            <span class="gear-device-tag">Primary Machine</span>
+            <span class="gear-device-tag">PRIMARY MACHINE · WORKSTATION</span>
             <h3 class="gear-device-name">ASUS Gaming V16</h3>
           </div>
           <div class="gear-device-visual" id="gearVisual">
+            <div class="gear-spotlight-beam" aria-hidden="true"></div>
             <div class="gear-img-frame" id="gearTiltTarget">
               <picture>
                 <source type="image/webp" srcset="assets/asus-gaming-v16.webp">
                 <img src="assets/asus-gaming-v16.jpg" alt="ASUS Gaming V16 laptop used for video editing in DaVinci Resolve" width="1200" height="630" loading="lazy" decoding="async">
               </picture>
             </div>
+            <div class="gear-floor-shadow" aria-hidden="true"></div>
           </div>
           <ul class="gear-specs" aria-label="ASUS Gaming V16 specifications">
-            <li class="gear-chip"><span class="gear-chip-label">GPU</span><span class="gear-chip-value">NVIDIA RTX 4050, 6GB GDDR6</span></li>
-            <li class="gear-chip"><span class="gear-chip-label">CPU</span><span class="gear-chip-value">Intel Core 5 210H, 8C / 12T</span></li>
-            <li class="gear-chip"><span class="gear-chip-label">Memory</span><span class="gear-chip-value">16GB DDR5 5200MHz</span></li>
-            <li class="gear-chip"><span class="gear-chip-label">Storage</span><span class="gear-chip-value">512GB PCIe 4.0 NVMe SSD</span></li>
-            <li class="gear-chip"><span class="gear-chip-label">Display</span><span class="gear-chip-value">16″ FHD+ 144Hz, 100% sRGB</span></li>
-            <li class="gear-chip"><span class="gear-chip-label">Cooling</span><span class="gear-chip-value">Dual-Fan Cooling</span></li>
+            <li class="gear-chip" style="--c:0"><span class="gear-chip-label">GPU</span><span class="gear-chip-value">NVIDIA RTX 4050, 6GB GDDR6</span></li>
+            <li class="gear-chip" style="--c:1"><span class="gear-chip-label">CPU</span><span class="gear-chip-value">Intel Core 5 210H, 8C / 12T</span></li>
+            <li class="gear-chip" style="--c:2"><span class="gear-chip-label">Memory</span><span class="gear-chip-value">16GB DDR5 5200MHz</span></li>
+            <li class="gear-chip" style="--c:3"><span class="gear-chip-label">Storage</span><span class="gear-chip-value">512GB PCIe 4.0 NVMe SSD</span></li>
+            <li class="gear-chip" style="--c:4"><span class="gear-chip-label">Display</span><span class="gear-chip-value">16″ FHD+ 144Hz, 100% sRGB</span></li>
+            <li class="gear-chip" style="--c:5"><span class="gear-chip-label">Cooling</span><span class="gear-chip-value">Dual-Fan Cooling</span></li>
           </ul>
         </article>
       </div>
@@ -421,19 +480,22 @@
       </div>
 
       <div class="connect-grid reveal">
-        <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--linkedin" id="connectLinkedin">
+        <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--linkedin spotlight-card" id="connectLinkedin" style="--ci:0">
+          <span class="spotlight-glow" aria-hidden="true"></span>
           <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
           <div class="connect-card-content"><span class="connect-card-name">LinkedIn</span><span class="connect-card-desc">Connect with me on LinkedIn</span></div>
           <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
         </a>
 
-        <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--instagram" id="connectInstagram">
+        <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--instagram spotlight-card" id="connectInstagram" style="--ci:1">
+          <span class="spotlight-glow" aria-hidden="true"></span>
           <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle></svg></div>
           <div class="connect-card-content"><span class="connect-card-name">Instagram</span><span class="connect-card-desc">Behind the scenes on Instagram</span></div>
           <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
         </a>
 
-        <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--github" id="connectGithub">
+        <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--github spotlight-card" id="connectGithub" style="--ci:2">
+          <span class="spotlight-glow" aria-hidden="true"></span>
           <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
           <div class="connect-card-content"><span class="connect-card-name">GitHub</span><span class="connect-card-desc">Code &amp; builds on GitHub</span></div>
           <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>

@@ -82,6 +82,28 @@
   }
 }
 
+/* Moving gradient border on Edits CTA (desktop) */
+@keyframes borderSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Sketch skeleton shimmer */
+@keyframes skeletonShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Gentle laptop float */
+@keyframes laptopFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-7px); }
+}
+
+.gear-device.visible .gear-img-frame {
+  animation: laptopFloat 5.5s ease-in-out 0.6s infinite;
+}
+
 /* Counter suffix */
 .stat-counter::after {
   content: attr(data-suffix);
@@ -100,7 +122,8 @@
   .hero-enter,
   .reveal,
   .sketch-card,
-  .journey-step {
+  .nle-clip,
+  .gear-chip {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -115,7 +138,11 @@
     filter: none !important;
   }
 
-  .journey-progress-line {
-    transform: scaleY(1) !important;
+  .sketch-card::before {
+    display: none !important;
+  }
+
+  .nle-rail-fill {
+    transform: scale(1) !important;
   }
 }
