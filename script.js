@@ -625,9 +625,10 @@
     });
   }
 
-  // ===== SPOTLIGHT CARDS (FINE POINTERS ONLY) =====
-  function setupSpotlightCards() {
+  // ===== SPOTLIGHT CARDS & MAGNETIC BUTTONS (FINE POINTERS ONLY) =====
+  function setupSpotlightAndMagnetic() {
     if (!isFinePointer || prefersReducedMotion) return;
+
     document.querySelectorAll('.spotlight-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const r = card.getBoundingClientRect();
@@ -635,6 +636,30 @@
         card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
       }, { passive: true });
     });
+
+    document.querySelectorAll('.nav-icon-link, .footer-icon-link, .edits-cta-btn').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const px = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1);
+        const py = ((e.clientY - r.top - r.height / 2) * 0.18).toFixed(1);
+        btn.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // ===== BATCHED SAFETY FALLBACK (ZERO FORCED REFLOW) =====
+  function setupFallback() {
+    setTimeout(() => {
+      const vh = window.innerHeight + 120;
+      const pending = [];
+      document.querySelectorAll('.reveal:not(.visible), .sketch-card:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < vh) pending.push(el);
+      });
+      pending.forEach(el => el.classList.add('visible'));
+    }, 2200);
   }
 
   // ===== DISMISSIBLE IN-APP BROWSER BANNER =====
@@ -689,6 +714,7 @@
   setupReveals();
   setupLightbox();
   setupGearTilt();
-  setupSpotlightCards();
+  setupSpotlightAndMagnetic();
+  setupFallback();
   setupInAppBanner();
 })();

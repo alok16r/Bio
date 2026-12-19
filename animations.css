@@ -104,6 +104,21 @@
   animation: laptopFloat 5.5s ease-in-out 0.6s infinite;
 }
 
+/* Progressive enhancement: CSS scroll-driven ruler highlight (modern Chromium, fallback stays crisp on iOS) */
+@keyframes rulerSweep {
+  from { transform: scaleX(0.35); opacity: 0.55; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  .timeline-ruler::after {
+    transform-origin: left center;
+    animation: rulerSweep linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+}
+
 /* Counter suffix */
 .stat-counter::after {
   content: attr(data-suffix);
