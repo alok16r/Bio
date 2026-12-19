@@ -1,89 +1,95 @@
-/* ===== CINEMATIC ANIMATIONS ===== */
+/* ==========================================================================
+   CINEMATIC COLOR GRADE — MOTION SYSTEM
+   Transform & opacity only for buttery 60fps mobile & desktop performance
+   ========================================================================== */
 
-/* --- Hero Staggered Reveal (Pure CSS for instant LCP) --- */
+/* Ambient glow slow studio drift (34-38s, transform only) */
+@keyframes glowDriftTeal {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(5%, 4%, 0) scale(1.06); }
+  100% { transform: translate3d(-3%, 7%, 0) scale(0.97); }
+}
+
+@keyframes glowDriftEmber {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-5%, -4%, 0) scale(1.05); }
+  100% { transform: translate3d(4%, -6%, 0) scale(0.96); }
+}
+
+/* Slow teal-to-ember gradient drift on "edit videos" */
+@keyframes gradSlide {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Hand-drawn SVG pencil-stroke underline draw-in */
+@keyframes pencilDraw {
+  from { stroke-dashoffset: 260; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Pulsing REC studio indicator */
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* Scroll cue playhead drop */
+@keyframes playheadDrop {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  22%  { opacity: 1; }
+  78%  { opacity: 1; }
+  100% { transform: translateY(300%); opacity: 0; }
+}
+
+/* Hero staggered word/line reveal (pure CSS so LCP never waits for JS) */
 .hero-title .word {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-@keyframes heroWordIn {
-  from {
-    transform: translateY(100%);
-    opacity: 0.01;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes heroFadeUp {
-  from {
-    transform: translateY(16px);
-    opacity: 0.01;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 .hero-title .word-inner {
   display: inline-block;
-  animation: heroWordIn 0.75s var(--ease-out-expo) calc(var(--w, 0) * 50ms + 40ms) both;
+  animation: heroWordReveal 0.82s var(--ease) calc(var(--w, 0) * 55ms + 50ms) both;
+}
+
+@keyframes heroWordReveal {
+  from {
+    transform: translateY(104%);
+    opacity: 0.01;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .hero-enter {
-  animation: heroFadeUp 0.65s var(--ease-out-expo) calc(var(--d, 0) * 95ms + 80ms) both;
+  animation: heroFadeSlide 0.72s var(--ease) calc(var(--d, 0) * 95ms + 90ms) both;
 }
 
-@keyframes dotPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.75); }
+@keyframes heroFadeSlide {
+  from {
+    transform: translateY(18px);
+    opacity: 0.01;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-@keyframes scrollCueDrop {
-  0% { transform: translateY(-100%); opacity: 0; }
-  25% { opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: translateY(300%); opacity: 0; }
-}
-
-@keyframes skeletonShimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-/* --- Stats Count-Up --- */
+/* Counter suffix */
 .stat-counter::after {
   content: attr(data-suffix);
 }
 
-/* --- Sketch card transform origin --- */
-.sketch-card {
-  transform-origin: center center;
-}
-
-/* --- Mobile Gentle Float for Laptop Showcase (touch / small screens only) --- */
-@keyframes laptopFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-@media (hover: none), (max-width: 768px) {
-  .gear-device.visible .gear-img-frame {
-    animation: laptopFloat 5.2s ease-in-out 0.9s infinite;
-  }
-}
-
-/* --- Accessibility: Respect reduced motion --- */
+/* Reduced motion: disable all animations & reveal immediately */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -94,36 +100,22 @@
   .hero-enter,
   .reveal,
   .sketch-card,
-  .journey-step,
-  .gear-device,
-  .gear-img-frame,
-  .gear-chip,
-  .connect-card {
+  .journey-step {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
   }
 
-  .gear-glow {
-    opacity: 1 !important;
+  .sketch-underline path {
+    stroke-dashoffset: 0 !important;
   }
 
   .sketch-card img {
     opacity: 1 !important;
     filter: none !important;
-    transform: none !important;
-  }
-
-  .sketch-card::before,
-  .custom-cursor {
-    display: none !important;
   }
 
   .journey-progress-line {
     transform: scaleY(1) !important;
-  }
-
-  .scroll-progress {
-    transition: none !important;
   }
 }

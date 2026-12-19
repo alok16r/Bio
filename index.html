@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Alok — Video Editor &amp; Sketch Artist</title>
   <meta name="description" content="I'm Alok. I edit videos and sketch things I love. 8 years of editing, 500+ videos, 5M+ views. This is my creative space.">
-  <meta name="theme-color" content="#06060b">
+  <meta name="theme-color" content="#07080C">
   <link rel="canonical" href="https://bio-verse.onrender.com/">
 
   <!-- Open Graph -->
@@ -30,58 +30,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
-  <!-- Fonts (non-blocking with swap) -->
+  <!-- Fonts: Bricolage Grotesque + Instrument Serif italic + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Critical above-the-fold CSS for instant LCP & zero CLS -->
-  <style>
-    @font-face{font-family:'Instrument Serif Fallback';src:local('Georgia'),local('Times New Roman'),local('Times');size-adjust:78%;ascent-override:118%;descent-override:28%;line-gap-override:0%}
-    @font-face{font-family:'Inter Fallback';src:local('Arial'),local('Segoe UI'),local('Helvetica Neue');size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
-    :root{--bg-primary:#06060b;--text-primary:#f4f4f8;--text-secondary:#b5b4cc;--text-muted:#8b8aa6;--accent-cyan:#38bdf8;--accent-soft:#c4b5fd;--border-glass:rgba(255,255,255,.08);--accent-gradient:linear-gradient(135deg,#a78bfa 0%,#6366f1 52%,#38bdf8 100%);--accent-gradient-hero:linear-gradient(125deg,#c4b5fd 0%,#818cf8 50%,#38bdf8 100%);--font-display:'Instrument Serif','Instrument Serif Fallback',Georgia,serif;--font-sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;--text-xs:clamp(.72rem,.7rem + .12vw,.8rem);--text-sm:clamp(.84rem,.82rem + .14vw,.92rem);--text-base:clamp(.95rem,.92rem + .18vw,1.05rem);--text-h1:clamp(3rem,1.8rem + 6.4vw,6.4rem);--container-px:clamp(1.125rem,4vw,2.5rem);--nav-height:68px;--radius-lg:22px;--radius-pill:999px}
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{background:#06060b;color-scheme:dark}
-    body{font-family:var(--font-sans);font-size:var(--text-base);background:#06060b;color:var(--text-primary);line-height:1.65;overflow-x:clip}
-    a{color:var(--accent-soft);text-decoration:none}
-    .skip-link{position:fixed;top:-100px;left:1rem}
-    .site-header{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px)}
-    .nav{width:100%;min-height:var(--nav-height);padding:.75rem var(--container-px);display:flex;justify-content:space-between;align-items:center;gap:1rem;background:rgba(6,6,11,.45)}
-    .nav-logo{font-family:var(--font-display);font-size:clamp(1.55rem,1.35rem + .6vw,1.85rem);font-style:italic;color:var(--text-primary);line-height:1;min-height:44px;display:inline-flex;align-items:center}
-    .nav-logo span{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .nav-links{display:flex;align-items:center;gap:clamp(1.25rem,2.5vw,2.25rem);list-style:none}
-    .nav-links a{color:var(--text-secondary);font-size:var(--text-sm);font-weight:500}
-    .nav-actions{display:flex;align-items:center;gap:.35rem}
-    .nav-icon-link,.nav-hamburger{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);background:transparent;border:1px solid transparent;border-radius:var(--radius-pill)}
-    .nav-icon-link svg{width:19px;height:19px}
-    .nav-hamburger{display:none;flex-direction:column;gap:5px}
-    .nav-hamburger span{display:block;width:21px;height:1.75px;background:var(--text-primary);border-radius:2px}
-    @media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:flex}}
-    .nav-mobile-overlay,.lightbox{position:fixed;inset:0;opacity:0;visibility:hidden;pointer-events:none}
-    .inapp-banner[hidden]{display:none}
-    .hero{min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 2.5rem) var(--container-px) calc(4.75rem + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
-    .hero-content{position:relative;z-index:1;max-width:820px;width:100%}
-    .hero-label{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1.05rem;background:rgba(139,92,246,.08);border:1px solid rgba(196,181,253,.2);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:500;color:var(--accent-soft);margin-bottom:clamp(1.35rem,3vw,2rem);letter-spacing:.12em;text-transform:uppercase}
-    .hero-label .dot{width:6px;height:6px;background:var(--accent-cyan);border-radius:50%}
-    .hero-title{font-family:var(--font-display);font-size:var(--text-h1);font-weight:400;line-height:.98;letter-spacing:-.025em;margin-bottom:clamp(1.25rem,2.8vw,1.75rem)}
-    .hero-line{display:block}
-    .hero-title .gradient-text{font-style:italic;background:var(--accent-gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.06em}
-    .hero-subtitle{font-size:clamp(.96rem,.9rem + .35vw,1.15rem);color:var(--text-secondary);max-width:500px;margin:0 auto clamp(2rem,4.5vw,3rem);line-height:1.7}
-    .hero-stats{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,3vw,2.25rem);width:min(100%,540px);padding:clamp(1rem,2.4vw,1.35rem) clamp(.85rem,2.5vw,1.75rem);background:rgba(255,255,255,.025);border:1px solid var(--border-glass);border-radius:var(--radius-lg)}
-    .hero-stat-number{font-family:var(--font-display);font-size:clamp(1.85rem,1.4rem + 1.8vw,2.65rem);background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
-    .stat-counter::after{content:attr(data-suffix)}
-    .hero-stat-label{font-size:clamp(.65rem,.62rem + .12vw,.75rem);color:var(--text-muted);text-transform:uppercase;letter-spacing:.11em;margin-top:.3rem}
-    .scroll-indicator{position:absolute;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:.45rem;color:var(--text-muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.22em}
-  </style>
-
-  <!-- Full Styles (non-blocking preload) -->
-  <link rel="preload" as="style" href="style.css" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" as="style" href="animations.css" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="animations.css">
-  </noscript>
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
 
   <!-- Structured Data (Person) -->
   <script type="application/ld+json">
@@ -104,15 +61,17 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- ===== ATMOSPHERIC BACKGROUND LAYERS (CSS ONLY) ===== -->
-  <div class="ambient-glows" aria-hidden="true">
-    <div class="ambient-glow ambient-glow--1"></div>
-    <div class="ambient-glow ambient-glow--2"></div>
-    <div class="ambient-glow ambient-glow--3"></div>
+  <!-- ===== CINEMATIC COLOR-GRADE BACKGROUND SYSTEM ===== -->
+  <div class="cinema-bg" aria-hidden="true">
+    <div class="cinema-glow-wrap" id="cinemaGlowWrap">
+      <div class="cinema-glow cinema-glow--teal"></div>
+      <div class="cinema-glow cinema-glow--ember"></div>
+    </div>
   </div>
-  <div class="film-grain" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cinema-grain" aria-hidden="true"></div>
 
-  <!-- ===== SCROLL PROGRESS BAR ===== -->
+  <!-- ===== SCROLL PROGRESS HAIRLINE ===== -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ===== IN-APP BROWSER BANNER (NON-BLOCKING, DISMISSIBLE) ===== -->
@@ -131,17 +90,25 @@
     </div>
   </aside>
 
-  <!-- ===== NAVIGATION ===== -->
+  <!-- ===== FLOATING PILL NAVBAR ===== -->
   <header class="site-header" id="siteHeader">
-    <nav class="nav" id="nav" aria-label="Primary navigation">
-      <a href="#hero" class="nav-logo" aria-label="Alok home">alok<span>.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#edits">Edits</a></li>
-        <li><a href="#sketches">Sketches</a></li>
-        <li><a href="#gear">Gear</a></li>
-        <li><a href="#connect">Connect</a></li>
-      </ul>
+    <nav class="nav-pill" id="navPill" aria-label="Primary navigation">
+      <a href="#hero" class="nav-brand" aria-label="Alok home">
+        <span class="nav-brand-dot" aria-hidden="true"></span>
+        <span>alok.</span>
+      </a>
+
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#edits">Edits</a></li>
+          <li><a href="#sketches">Sketches</a></li>
+          <li><a href="#gear">Gear</a></li>
+          <li><a href="#connect">Connect</a></li>
+        </ul>
+      </div>
+
       <div class="nav-actions">
         <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Alok on GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
@@ -155,17 +122,21 @@
     </nav>
   </header>
 
-  <!-- Mobile full-screen overlay -->
+  <!-- Mobile full-screen menu overlay -->
   <div class="nav-mobile-overlay" id="mobileNav" aria-hidden="true">
+    <div class="nav-mobile-meta">
+      <span class="hud-rec-dot" aria-hidden="true"></span>
+      <span>SEQ 01 · NAVIGATION</span>
+    </div>
     <nav class="nav-mobile-links" aria-label="Mobile navigation">
-      <a href="#about" style="--i:0">About</a>
-      <a href="#edits" style="--i:1">Edits</a>
-      <a href="#sketches" style="--i:2">Sketches</a>
-      <a href="#gear" style="--i:3">Gear</a>
-      <a href="#connect" style="--i:4">Connect</a>
+      <a href="#about" style="--i:0"><span class="m-tc">00:01</span><span>About</span></a>
+      <a href="#edits" style="--i:1"><span class="m-tc">00:02</span><span>Edits</span></a>
+      <a href="#sketches" style="--i:2"><span class="m-tc">00:03</span><span>Sketches</span></a>
+      <a href="#gear" style="--i:3"><span class="m-tc">00:04</span><span>Gear</span></a>
+      <a href="#connect" style="--i:4"><span class="m-tc">00:05</span><span>Connect</span></a>
     </nav>
-    <div class="nav-mobile-footer" style="--i:5">
-      <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="nav-mobile-social">
+    <div class="nav-mobile-footer">
+      <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="nav-mobile-chip">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
         <span>github.com/alok16r</span>
       </a>
@@ -174,599 +145,316 @@
 
   <main id="main-content">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="hero" aria-label="Introduction">
-    <div class="hero-bg" id="heroBg" aria-hidden="true">
-      <div class="hero-orb hero-orb--primary"></div>
-      <div class="hero-orb hero-orb--secondary"></div>
-      <div class="hero-grid"></div>
-    </div>
-    <div class="hero-content">
-      <div class="hero-label hero-enter" style="--d:0">
-        <span class="dot" aria-hidden="true"></span>
-        Creative Space
-      </div>
-      <h1 class="hero-title" id="heroTitle">
-        <span class="hero-line">
-          <span class="word"><span class="word-inner" style="--w:0">I</span></span>
-          <span class="word"><span class="word-inner" style="--w:1">edit</span></span>
-          <span class="word"><span class="word-inner" style="--w:2">videos</span></span>
-        </span>
-        <span class="hero-line">
-          <span class="word"><span class="word-inner" style="--w:3">&amp;</span></span>
-          <span class="word"><span class="word-inner" style="--w:4">I</span></span>
-          <span class="word"><span class="word-inner" style="--w:5"><em class="gradient-text">sketch</em></span></span>
-          <span class="word"><span class="word-inner" style="--w:6">things.</span></span>
-        </span>
-      </h1>
-      <p class="hero-subtitle hero-enter" style="--d:1">
-        I'm Alok, 8 years of video editing, 5M+ views, and a genuine love for putting pencil to paper.
-      </p>
-      <div class="hero-stats hero-enter" style="--d:2">
-        <div class="hero-stat">
-          <div class="hero-stat-number stat-counter" data-target="8" data-suffix="+">8</div>
-          <div class="hero-stat-label">Years Editing</div>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- Top Studio HUD Bar -->
+      <div class="hero-hud hero-enter" style="--d:0">
+        <div class="hud-rec">
+          <span class="hud-rec-dot" aria-hidden="true"></span>
+          <span>REC</span>
+          <span class="hud-divider hud-extra" aria-hidden="true">/</span>
+          <span class="hud-extra">DAVINCI RESOLVE · SKETCHBOOK</span>
         </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number stat-counter" data-target="500" data-suffix="+">500</div>
-          <div class="hero-stat-label">Videos Made</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number stat-counter" data-target="5" data-suffix="M+">5</div>
-          <div class="hero-stat-label">Total Views</div>
+        <div class="hud-timecode" aria-label="Studio timecode">
+          <span class="hud-tc-label" aria-hidden="true">TC</span>
+          <span id="hudTimecode">00:00:08:00</span>
         </div>
       </div>
-    </div>
-    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-      <span>Scroll</span>
-      <span class="scroll-cue-track" aria-hidden="true"><span class="scroll-cue-dot"></span></span>
-    </a>
-  </section>
 
-  <!-- ===== ABOUT ===== -->
-  <div class="section-divider" aria-hidden="true"></div>
-  <section class="section" id="about">
-    <div class="section-header reveal">
-      <span class="section-label">About Me</span>
-      <h2 class="section-title">A bit about what I do</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>
-          Started editing with screen recordings on <strong>XRecorder</strong>, then moved through <strong>KineMaster</strong>, <strong>Vita</strong>, and <strong>CapCut</strong>. Today, I work in <strong>DaVinci Resolve</strong>. After <strong>500+ videos</strong> and <strong>5M+ views</strong>, I'm still creating, learning, and pushing forward.
+      <!-- Main Editorial Headline & Readouts -->
+      <div class="hero-stage">
+        <div class="hero-kicker hero-enter" style="--d:1">Creative Space · Alok</div>
+
+        <h1 class="hero-title" id="heroTitle">
+          <span class="hero-line">
+            <span class="word"><span class="word-inner" style="--w:0">I</span></span>
+            <span class="word"><span class="word-inner hero-edit-grad" style="--w:1">edit</span></span>
+            <span class="word"><span class="word-inner hero-edit-grad" style="--w:2">videos</span></span>
+          </span>
+          <span class="hero-line">
+            <span class="word"><span class="word-inner" style="--w:3">&amp;</span></span>
+            <span class="word"><span class="word-inner" style="--w:4">I</span></span>
+            <span class="word">
+              <span class="word-inner" style="--w:5">
+                <em class="hero-sketch-word">sketch<svg class="sketch-underline" viewBox="0 0 220 26" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pencilGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#35E0C8"/><stop offset="52%" stop-color="#FFC27A"/><stop offset="100%" stop-color="#FF7A3D"/></linearGradient></defs><path d="M3 18 C 52 9, 138 7, 217 15 M 16 22 C 88 16, 152 17, 206 20"/></svg></em>
+              </span>
+            </span>
+            <span class="word"><span class="word-inner" style="--w:6">things.</span></span>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle hero-enter" style="--d:2">
+          I'm Alok, 8 years of video editing, 5M+ views, and a genuine love for putting pencil to paper.
         </p>
-        <p>
-          Sketching is the quieter side. When something catches my eye, I put it on paper.
-          Two different kinds of creativity, I love both equally.
-        </p>
-      </div>
-      <div class="journey reveal reveal-delay-2" id="journeySection">
-        <div class="journey-title">
-          <span class="journey-title-mark" aria-hidden="true">✦</span>
-          <span>My Editing Journey</span>
+
+        <div class="hero-readouts hero-enter" style="--d:3" aria-label="Key milestones">
+          <div class="readout-item">
+            <span class="readout-val stat-counter" data-target="8" data-suffix=" yrs">8</span>
+            <span class="readout-label">Editing</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-val stat-counter" data-target="500" data-suffix="+">500</span>
+            <span class="readout-label">Videos Made</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-val stat-counter" data-target="5" data-suffix="M+">5</span>
+            <span class="readout-label">Total Views</span>
+          </div>
         </div>
-        <ol class="journey-timeline" id="journeyTimeline">
-          <li class="journey-track" aria-hidden="true">
-            <span class="journey-progress-line" id="journeyProgressLine"></span>
-          </li>
-          <li class="journey-step" data-step="0">
-            <span class="journey-node" aria-hidden="true"></span>
-            <div class="journey-step-body">
-              <div class="journey-step-head">
-                <span class="journey-step-num">01</span>
-                <span class="journey-step-name">XRecorder</span>
-              </div>
+      </div>
+
+      <!-- Bottom HUD Cue -->
+      <div class="hero-foot hero-enter" style="--d:4">
+        <span class="hero-foot-meta">24 FPS · REEL &amp; PAPER</span>
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+          <span>Scroll</span>
+          <span class="scroll-cue-bar" aria-hidden="true"><span class="scroll-cue-playhead"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 00:01 / ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="section-header reveal">
+        <div class="timeline-ruler" aria-hidden="true"></div>
+        <div class="section-meta">
+          <span class="section-tc">00:01</span>
+          <span class="section-slash" aria-hidden="true">/</span>
+          <span class="section-name">About</span>
+        </div>
+        <h2 class="section-title">A bit about <em>what I do</em></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Started editing with screen recordings on <strong>XRecorder</strong>, then moved through <strong>KineMaster</strong>, <strong>Vita</strong>, and <strong>CapCut</strong>. Today, I work in <strong>DaVinci Resolve</strong>. After <strong>500+ videos</strong> and <strong>5M+ views</strong>, I'm still creating, learning, and pushing forward.
+          </p>
+          <p>
+            Sketching is the quieter side. When something catches my eye, I put it on paper.
+            Two different kinds of creativity, I love both equally.
+          </p>
+        </div>
+
+        <div class="journey reveal reveal-delay-1" id="journeySection">
+          <div class="journey-title">✦ My Editing Journey</div>
+          <ol class="journey-timeline" id="journeyTimeline">
+            <li class="journey-track" aria-hidden="true"><span class="journey-progress-line" id="journeyProgressLine"></span></li>
+            <li class="journey-step" data-step="0">
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-step-head"><span class="journey-step-num">01</span><span class="journey-step-name">XRecorder</span></div>
               <p class="journey-step-note">Where it all started</p>
-            </div>
-          </li>
-          <li class="journey-step" data-step="1">
-            <span class="journey-node" aria-hidden="true"></span>
-            <div class="journey-step-body">
-              <div class="journey-step-head">
-                <span class="journey-step-num">02</span>
-                <span class="journey-step-name">KineMaster</span>
-              </div>
+            </li>
+            <li class="journey-step" data-step="1">
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-step-head"><span class="journey-step-num">02</span><span class="journey-step-name">KineMaster</span></div>
               <p class="journey-step-note">Learning the basics</p>
-            </div>
-          </li>
-          <li class="journey-step" data-step="2">
-            <span class="journey-node" aria-hidden="true"></span>
-            <div class="journey-step-body">
-              <div class="journey-step-head">
-                <span class="journey-step-num">03</span>
-                <span class="journey-step-name">Vita</span>
-              </div>
+            </li>
+            <li class="journey-step" data-step="2">
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-step-head"><span class="journey-step-num">03</span><span class="journey-step-name">Vita</span></div>
               <p class="journey-step-note">Quick edits for YT Shorts</p>
-            </div>
-          </li>
-          <li class="journey-step" data-step="3">
-            <span class="journey-node" aria-hidden="true"></span>
-            <div class="journey-step-body">
-              <div class="journey-step-head">
-                <span class="journey-step-num">04</span>
-                <span class="journey-step-name">CapCut</span>
-              </div>
+            </li>
+            <li class="journey-step" data-step="3">
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-step-head"><span class="journey-step-num">04</span><span class="journey-step-name">CapCut</span></div>
               <p class="journey-step-note">Best Upgrade</p>
-            </div>
-          </li>
-          <li class="journey-step journey-step--current" data-step="4">
-            <span class="journey-node" aria-hidden="true"></span>
-            <div class="journey-step-body">
-              <div class="journey-step-head">
-                <span class="journey-step-num">05</span>
-                <span class="journey-step-name">DaVinci Resolve</span>
-                <span class="journey-badge">Current</span>
-              </div>
+            </li>
+            <li class="journey-step journey-step--current" data-step="4">
+              <span class="journey-node" aria-hidden="true"></span>
+              <div class="journey-step-head"><span class="journey-step-num">05</span><span class="journey-step-name">DaVinci Resolve</span><span class="journey-badge">Current</span></div>
               <p class="journey-step-note">Now this is the real deal</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 00:02 / EDITS ===== -->
+    <section class="section" id="edits">
+      <div class="section-header reveal">
+        <div class="timeline-ruler" aria-hidden="true"></div>
+        <div class="section-meta">
+          <span class="section-tc">00:02</span>
+          <span class="section-slash" aria-hidden="true">/</span>
+          <span class="section-name">Edits</span>
+        </div>
+        <h2 class="section-title">Watch my <em>edits</em></h2>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <a href="https://drive.google.com/drive/folders/1g75Nh6wqpluvCFHSdzymWoYUgRKGTG16" target="_blank" rel="noopener noreferrer" class="edits-cta-card" id="editsCta">
+          <div class="edits-cta-icon-ring" aria-hidden="true">
+            <svg class="edits-cta-play-icon" viewBox="0 0 24 24" fill="none"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+          </div>
+          <div class="edits-cta-content">
+            <span class="edits-cta-eyebrow">Google Drive Archive</span>
+            <span class="edits-cta-heading">Watch My Edits</span>
+            <span class="edits-cta-subtitle">See more of my editing work.</span>
+          </div>
+          <span class="edits-cta-btn">
+            <span>Open Drive</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 00:03 / SKETCHES ===== -->
+    <section class="section" id="sketches">
+      <div class="section-header reveal">
+        <div class="timeline-ruler" aria-hidden="true"></div>
+        <div class="section-meta">
+          <span class="section-tc">00:03</span>
+          <span class="section-slash" aria-hidden="true">/</span>
+          <span class="section-name">Sketches</span>
+        </div>
+        <h2 class="section-title">Things I've <em>drawn</em></h2>
+      </div>
+
+      <div class="sketches-grid" id="sketchesGrid">
+        <button type="button" class="sketch-card sketch-card--new" data-index="0" aria-label="View newest sketch: Doctor Doom ink drawing (1 of 25)">
+          <span class="sketch-badge" aria-hidden="true">New</span>
+          <picture><source type="image/webp" srcset="Sketchs/thumbs/sketch-2026-12-19.webp"><img src="Sketchs/thumbs/sketch-2026-12-19.jpg" data-full-webp="Sketchs/full/sketch-2026-12-19.webp" data-full-jpg="Sketchs/full/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="600" height="786" loading="lazy" decoding="async"></picture>
+        </button>
+        <button type="button" class="sketch-card" data-index="1" aria-label="View sketch 2 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182625.webp"><img src="Sketchs/thumbs/IMG_20260914_182625.jpg" data-full-webp="Sketchs/full/IMG_20260914_182625.webp" data-full-jpg="Sketchs/full/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="600" height="461" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="2" aria-label="View sketch 3 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182603.webp"><img src="Sketchs/thumbs/IMG_20260914_182603.jpg" data-full-webp="Sketchs/full/IMG_20260914_182603.webp" data-full-jpg="Sketchs/full/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="600" height="572" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="3" aria-label="View sketch 4 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_181804.webp"><img src="Sketchs/thumbs/IMG_20260914_181804.jpg" data-full-webp="Sketchs/full/IMG_20260914_181804.webp" data-full-jpg="Sketchs/full/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="600" height="656" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="4" aria-label="View sketch 5 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260915_222841.webp"><img src="Sketchs/thumbs/IMG_20260915_222841.jpg" data-full-webp="Sketchs/full/IMG_20260915_222841.webp" data-full-jpg="Sketchs/full/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="5" aria-label="View sketch 6 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260516_204227.webp"><img src="Sketchs/thumbs/IMG_20260516_204227.jpg" data-full-webp="Sketchs/full/IMG_20260516_204227.webp" data-full-jpg="Sketchs/full/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="600" height="549" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="6" aria-label="View sketch 7 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231609_646.webp"><img src="Sketchs/thumbs/IMG_20260513_231609_646.jpg" data-full-webp="Sketchs/full/IMG_20260513_231609_646.webp" data-full-jpg="Sketchs/full/IMG_20260513_231609_646.jpg" alt="Hand-drawn pencil sketch 7 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="7" aria-label="View sketch 8 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231401_096.webp"><img src="Sketchs/thumbs/IMG_20260513_231401_096.jpg" data-full-webp="Sketchs/full/IMG_20260513_231401_096.webp" data-full-jpg="Sketchs/full/IMG_20260513_231401_096.jpg" alt="Hand-drawn pencil sketch 8 by Alok" width="600" height="600" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="8" aria-label="View sketch 9 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260512_181804.webp"><img src="Sketchs/thumbs/IMG_20260512_181804.jpg" data-full-webp="Sketchs/full/IMG_20260512_181804.webp" data-full-jpg="Sketchs/full/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="9" aria-label="View sketch 10 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_215423.webp"><img src="Sketchs/thumbs/IMG_20260504_215423.jpg" data-full-webp="Sketchs/full/IMG_20260504_215423.webp" data-full-jpg="Sketchs/full/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="600" height="441" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="10" aria-label="View sketch 11 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_171132.webp"><img src="Sketchs/thumbs/IMG_20260504_171132.jpg" data-full-webp="Sketchs/full/IMG_20260504_171132.webp" data-full-jpg="Sketchs/full/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="600" height="659" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="11" aria-label="View sketch 12 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260502130015.webp"><img src="Sketchs/thumbs/IMG20260502130015.jpg" data-full-webp="Sketchs/full/IMG20260502130015.webp" data-full-jpg="Sketchs/full/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="12" aria-label="View sketch 13 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260423_221858.webp"><img src="Sketchs/thumbs/IMG_20260423_221858.jpg" data-full-webp="Sketchs/full/IMG_20260423_221858.webp" data-full-jpg="Sketchs/full/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="600" height="633" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="13" aria-label="View sketch 14 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260420_210725.webp"><img src="Sketchs/thumbs/IMG_20260420_210725.jpg" data-full-webp="Sketchs/full/IMG_20260420_210725.webp" data-full-jpg="Sketchs/full/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="600" height="637" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="14" aria-label="View sketch 15 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260414_170052.webp"><img src="Sketchs/thumbs/IMG_20260414_170052.jpg" data-full-webp="Sketchs/full/IMG_20260414_170052.webp" data-full-jpg="Sketchs/full/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="600" height="589" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="15" aria-label="View sketch 16 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260410_110602.webp"><img src="Sketchs/thumbs/IMG_20260410_110602.jpg" data-full-webp="Sketchs/full/IMG_20260410_110602.webp" data-full-jpg="Sketchs/full/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="600" height="798" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="16" aria-label="View sketch 17 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260408_213535.webp"><img src="Sketchs/thumbs/IMG_20260408_213535.jpg" data-full-webp="Sketchs/full/IMG_20260408_213535.webp" data-full-jpg="Sketchs/full/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="600" height="718" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="17" aria-label="View sketch 18 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_210240.webp"><img src="Sketchs/thumbs/IMG_20260404_210240.jpg" data-full-webp="Sketchs/full/IMG_20260404_210240.webp" data-full-jpg="Sketchs/full/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="600" height="634" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="18" aria-label="View sketch 19 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_204401.webp"><img src="Sketchs/thumbs/IMG_20260404_204401.jpg" data-full-webp="Sketchs/full/IMG_20260404_204401.webp" data-full-jpg="Sketchs/full/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="600" height="641" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="19" aria-label="View sketch 20 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260401_231011.webp"><img src="Sketchs/thumbs/IMG_20260401_231011.jpg" data-full-webp="Sketchs/full/IMG_20260401_231011.webp" data-full-jpg="Sketchs/full/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="20" aria-label="View sketch 21 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260302_015250.webp"><img src="Sketchs/thumbs/IMG_20260302_015250.jpg" data-full-webp="Sketchs/full/IMG_20260302_015250.webp" data-full-jpg="Sketchs/full/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="600" height="623" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="21" aria-label="View sketch 22 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260320230709.webp"><img src="Sketchs/thumbs/IMG20260320230709.jpg" data-full-webp="Sketchs/full/IMG20260320230709.webp" data-full-jpg="Sketchs/full/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="600" height="728" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="22" aria-label="View sketch 23 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG20260304225316.webp"><img src="Sketchs/thumbs/IMG20260304225316.jpg" data-full-webp="Sketchs/full/IMG20260304225316.webp" data-full-jpg="Sketchs/full/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="600" height="800" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="23" aria-label="View sketch 24 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/20260216_134549.webp"><img src="Sketchs/thumbs/20260216_134549.jpg" data-full-webp="Sketchs/full/20260216_134549.webp" data-full-jpg="Sketchs/full/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="600" height="432" loading="lazy" decoding="async"></picture></button>
+        <button type="button" class="sketch-card" data-index="24" aria-label="View sketch 25 of 25"><picture><source type="image/webp" srcset="Sketchs/thumbs/IMG_20260110_225734_178.webp"><img src="Sketchs/thumbs/IMG_20260110_225734_178.jpg" data-full-webp="Sketchs/full/IMG_20260110_225734_178.webp" data-full-jpg="Sketchs/full/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="600" height="702" loading="lazy" decoding="async"></picture></button>
+      </div>
+    </section>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sketch viewer" aria-hidden="true">
+      <div class="lightbox-topbar">
+        <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">01 / 25</div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn lightbox-zoom" id="lightboxZoom" aria-label="Toggle zoom" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </button>
+          <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close sketch viewer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous sketch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="lightbox-stage" id="lightboxStage">
+        <div class="lightbox-img-wrap" id="lightboxImgWrap">
+          <img alt="" id="lightboxImg" width="1200" height="1200" draggable="false" hidden>
+        </div>
+      </div>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next sketch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+      </button>
+    </div>
+
+    <!-- ===== 00:04 / GEAR ===== -->
+    <section class="section" id="gear">
+      <div class="section-header reveal">
+        <div class="timeline-ruler" aria-hidden="true"></div>
+        <div class="section-meta">
+          <span class="section-tc">00:04</span>
+          <span class="section-slash" aria-hidden="true">/</span>
+          <span class="section-name">Gear</span>
+        </div>
+        <h2 class="section-title">What I use <em>every day</em></h2>
+      </div>
+
+      <div class="gear-showcase reveal">
+        <article class="gear-device" id="gearShowcase">
+          <div class="gear-header">
+            <span class="gear-device-tag">Primary Machine</span>
+            <h3 class="gear-device-name">ASUS Gaming V16</h3>
+          </div>
+          <div class="gear-device-visual" id="gearVisual">
+            <div class="gear-img-frame" id="gearTiltTarget">
+              <picture>
+                <source type="image/webp" srcset="assets/asus-gaming-v16.webp">
+                <img src="assets/asus-gaming-v16.jpg" alt="ASUS Gaming V16 laptop used for video editing in DaVinci Resolve" width="1200" height="630" loading="lazy" decoding="async">
+              </picture>
             </div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== VIDEO EDITS — Watch My Edits CTA ===== -->
-  <div class="section-divider" aria-hidden="true"></div>
-  <section class="section" id="edits">
-    <div class="section-header reveal">
-      <span class="section-label">Video Edits</span>
-      <h2 class="section-title">Watch My Edits</h2>
-    </div>
-    <div class="edits-cta-container reveal reveal-delay-1">
-      <a href="https://drive.google.com/drive/folders/1g75Nh6wqpluvCFHSdzymWoYUgRKGTG16" target="_blank" rel="noopener noreferrer" class="edits-cta-card" id="editsCta">
-        <span class="edits-cta-shine" aria-hidden="true"></span>
-        <span class="edits-cta-glow" aria-hidden="true"></span>
-        <div class="edits-cta-visual" aria-hidden="true">
-          <div class="edits-cta-icon-ring">
-            <svg class="edits-cta-play-icon" viewBox="0 0 24 24" fill="none">
-              <polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>
-            </svg>
           </div>
-        </div>
-        <div class="edits-cta-content">
-          <span class="edits-cta-eyebrow">Google Drive Archive</span>
-          <span class="edits-cta-heading">Watch My Edits</span>
-          <span class="edits-cta-subtitle">See more of my editing work.</span>
-        </div>
-        <span class="edits-cta-btn">
-          <span>Open Folder</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== SKETCHES ===== -->
-  <div class="section-divider" aria-hidden="true"></div>
-  <section class="section" id="sketches">
-    <div class="section-header reveal">
-      <span class="section-label">Sketches</span>
-      <h2 class="section-title">Things I've drawn</h2>
-    </div>
-    <div class="sketches-grid" id="sketchesGrid">
-
-      <button type="button" class="sketch-card sketch-card--new" data-index="0" aria-label="View newest sketch: Doctor Doom ink drawing (1 of 25)">
-        <span class="sketch-badge" aria-hidden="true">New</span>
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/sketch-2026-12-19.webp">
-          <img src="Sketchs/thumbs/sketch-2026-12-19.jpg" data-full-webp="Sketchs/full/sketch-2026-12-19.webp" data-full-jpg="Sketchs/full/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="600" height="786" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="1" aria-label="View sketch 2 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182625.webp">
-          <img src="Sketchs/thumbs/IMG_20260914_182625.jpg" data-full-webp="Sketchs/full/IMG_20260914_182625.webp" data-full-jpg="Sketchs/full/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="600" height="461" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="2" aria-label="View sketch 3 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182603.webp">
-          <img src="Sketchs/thumbs/IMG_20260914_182603.jpg" data-full-webp="Sketchs/full/IMG_20260914_182603.webp" data-full-jpg="Sketchs/full/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="600" height="572" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="3" aria-label="View sketch 4 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_181804.webp">
-          <img src="Sketchs/thumbs/IMG_20260914_181804.jpg" data-full-webp="Sketchs/full/IMG_20260914_181804.webp" data-full-jpg="Sketchs/full/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="600" height="656" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="4" aria-label="View sketch 5 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260915_222841.webp">
-          <img src="Sketchs/thumbs/IMG_20260915_222841.jpg" data-full-webp="Sketchs/full/IMG_20260915_222841.webp" data-full-jpg="Sketchs/full/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="5" aria-label="View sketch 6 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260516_204227.webp">
-          <img src="Sketchs/thumbs/IMG_20260516_204227.jpg" data-full-webp="Sketchs/full/IMG_20260516_204227.webp" data-full-jpg="Sketchs/full/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="600" height="549" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="6" aria-label="View sketch 7 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231609_646.webp">
-          <img src="Sketchs/thumbs/IMG_20260513_231609_646.jpg" data-full-webp="Sketchs/full/IMG_20260513_231609_646.webp" data-full-jpg="Sketchs/full/IMG_20260513_231609_646.jpg" alt="Hand-drawn pencil sketch 7 by Alok" width="600" height="600" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="7" aria-label="View sketch 8 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231401_096.webp">
-          <img src="Sketchs/thumbs/IMG_20260513_231401_096.jpg" data-full-webp="Sketchs/full/IMG_20260513_231401_096.webp" data-full-jpg="Sketchs/full/IMG_20260513_231401_096.jpg" alt="Hand-drawn pencil sketch 8 by Alok" width="600" height="600" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="8" aria-label="View sketch 9 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260512_181804.webp">
-          <img src="Sketchs/thumbs/IMG_20260512_181804.jpg" data-full-webp="Sketchs/full/IMG_20260512_181804.webp" data-full-jpg="Sketchs/full/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="9" aria-label="View sketch 10 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_215423.webp">
-          <img src="Sketchs/thumbs/IMG_20260504_215423.jpg" data-full-webp="Sketchs/full/IMG_20260504_215423.webp" data-full-jpg="Sketchs/full/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="600" height="441" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="10" aria-label="View sketch 11 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_171132.webp">
-          <img src="Sketchs/thumbs/IMG_20260504_171132.jpg" data-full-webp="Sketchs/full/IMG_20260504_171132.webp" data-full-jpg="Sketchs/full/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="600" height="659" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="11" aria-label="View sketch 12 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260502130015.webp">
-          <img src="Sketchs/thumbs/IMG20260502130015.jpg" data-full-webp="Sketchs/full/IMG20260502130015.webp" data-full-jpg="Sketchs/full/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="12" aria-label="View sketch 13 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260423_221858.webp">
-          <img src="Sketchs/thumbs/IMG_20260423_221858.jpg" data-full-webp="Sketchs/full/IMG_20260423_221858.webp" data-full-jpg="Sketchs/full/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="600" height="633" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="13" aria-label="View sketch 14 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260420_210725.webp">
-          <img src="Sketchs/thumbs/IMG_20260420_210725.jpg" data-full-webp="Sketchs/full/IMG_20260420_210725.webp" data-full-jpg="Sketchs/full/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="600" height="637" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="14" aria-label="View sketch 15 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260414_170052.webp">
-          <img src="Sketchs/thumbs/IMG_20260414_170052.jpg" data-full-webp="Sketchs/full/IMG_20260414_170052.webp" data-full-jpg="Sketchs/full/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="600" height="589" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="15" aria-label="View sketch 16 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260410_110602.webp">
-          <img src="Sketchs/thumbs/IMG_20260410_110602.jpg" data-full-webp="Sketchs/full/IMG_20260410_110602.webp" data-full-jpg="Sketchs/full/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="600" height="798" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="16" aria-label="View sketch 17 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260408_213535.webp">
-          <img src="Sketchs/thumbs/IMG_20260408_213535.jpg" data-full-webp="Sketchs/full/IMG_20260408_213535.webp" data-full-jpg="Sketchs/full/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="600" height="718" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="17" aria-label="View sketch 18 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_210240.webp">
-          <img src="Sketchs/thumbs/IMG_20260404_210240.jpg" data-full-webp="Sketchs/full/IMG_20260404_210240.webp" data-full-jpg="Sketchs/full/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="600" height="634" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="18" aria-label="View sketch 19 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_204401.webp">
-          <img src="Sketchs/thumbs/IMG_20260404_204401.jpg" data-full-webp="Sketchs/full/IMG_20260404_204401.webp" data-full-jpg="Sketchs/full/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="600" height="641" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="19" aria-label="View sketch 20 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260401_231011.webp">
-          <img src="Sketchs/thumbs/IMG_20260401_231011.jpg" data-full-webp="Sketchs/full/IMG_20260401_231011.webp" data-full-jpg="Sketchs/full/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="20" aria-label="View sketch 21 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260302_015250.webp">
-          <img src="Sketchs/thumbs/IMG_20260302_015250.jpg" data-full-webp="Sketchs/full/IMG_20260302_015250.webp" data-full-jpg="Sketchs/full/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="600" height="623" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="21" aria-label="View sketch 22 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260320230709.webp">
-          <img src="Sketchs/thumbs/IMG20260320230709.jpg" data-full-webp="Sketchs/full/IMG20260320230709.webp" data-full-jpg="Sketchs/full/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="600" height="728" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="22" aria-label="View sketch 23 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260304225316.webp">
-          <img src="Sketchs/thumbs/IMG20260304225316.jpg" data-full-webp="Sketchs/full/IMG20260304225316.webp" data-full-jpg="Sketchs/full/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="600" height="800" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="23" aria-label="View sketch 24 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/20260216_134549.webp">
-          <img src="Sketchs/thumbs/20260216_134549.jpg" data-full-webp="Sketchs/full/20260216_134549.webp" data-full-jpg="Sketchs/full/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="600" height="432" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-      <button type="button" class="sketch-card" data-index="24" aria-label="View sketch 25 of 25">
-        <picture>
-          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260110_225734_178.webp">
-          <img src="Sketchs/thumbs/IMG_20260110_225734_178.jpg" data-full-webp="Sketchs/full/IMG_20260110_225734_178.webp" data-full-jpg="Sketchs/full/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="600" height="702" loading="lazy" decoding="async">
-        </picture>
-        <span class="sketch-expand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-        </span>
-      </button>
-
-    </div>
-  </section>
-
-  <!-- ===== LIGHTBOX ===== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Sketch viewer" aria-hidden="true">
-    <div class="lightbox-topbar">
-      <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 25</div>
-      <div class="lightbox-controls">
-        <button type="button" class="lightbox-btn lightbox-zoom" id="lightboxZoom" aria-label="Toggle zoom" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-        </button>
-        <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close sketch viewer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
+          <ul class="gear-specs" aria-label="ASUS Gaming V16 specifications">
+            <li class="gear-chip"><span class="gear-chip-label">GPU</span><span class="gear-chip-value">NVIDIA RTX 4050, 6GB GDDR6</span></li>
+            <li class="gear-chip"><span class="gear-chip-label">CPU</span><span class="gear-chip-value">Intel Core 5 210H, 8C / 12T</span></li>
+            <li class="gear-chip"><span class="gear-chip-label">Memory</span><span class="gear-chip-value">16GB DDR5 5200MHz</span></li>
+            <li class="gear-chip"><span class="gear-chip-label">Storage</span><span class="gear-chip-value">512GB PCIe 4.0 NVMe SSD</span></li>
+            <li class="gear-chip"><span class="gear-chip-label">Display</span><span class="gear-chip-value">16″ FHD+ 144Hz, 100% sRGB</span></li>
+            <li class="gear-chip"><span class="gear-chip-label">Cooling</span><span class="gear-chip-value">Dual-Fan Cooling</span></li>
+          </ul>
+        </article>
       </div>
-    </div>
+    </section>
 
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous sketch">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-
-    <div class="lightbox-stage" id="lightboxStage">
-      <div class="lightbox-img-wrap" id="lightboxImgWrap">
-        <img alt="" id="lightboxImg" width="1200" height="1200" draggable="false" hidden>
+    <!-- ===== 00:05 / CONNECT ===== -->
+    <section class="section" id="connect">
+      <div class="section-header reveal">
+        <div class="timeline-ruler" aria-hidden="true"></div>
+        <div class="section-meta">
+          <span class="section-tc">00:05</span>
+          <span class="section-slash" aria-hidden="true">/</span>
+          <span class="section-name">Connect</span>
+        </div>
+        <h2 class="section-title">Say <em>hello</em></h2>
       </div>
-    </div>
 
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next sketch">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
-    </button>
+      <div class="connect-grid reveal">
+        <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--linkedin" id="connectLinkedin">
+          <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+          <div class="connect-card-content"><span class="connect-card-name">LinkedIn</span><span class="connect-card-desc">Connect with me on LinkedIn</span></div>
+          <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+        </a>
 
-    <div class="lightbox-hint" aria-hidden="true">Double-tap or pinch to zoom</div>
-  </div>
+        <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--instagram" id="connectInstagram">
+          <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="connect-card-content"><span class="connect-card-name">Instagram</span><span class="connect-card-desc">Behind the scenes on Instagram</span></div>
+          <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+        </a>
 
-  <!-- ===== MY GEAR ===== -->
-  <div class="section-divider" aria-hidden="true"></div>
-  <section class="section" id="gear">
-    <div class="section-header reveal">
-      <span class="section-label">My Gear</span>
-      <h2 class="section-title">What I use every day</h2>
-    </div>
+        <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--github" id="connectGithub">
+          <div class="connect-card-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+          <div class="connect-card-content"><span class="connect-card-name">GitHub</span><span class="connect-card-desc">Code &amp; builds on GitHub</span></div>
+          <div class="connect-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+        </a>
+      </div>
+    </section>
 
-    <div class="gear-showcase">
-      <article class="gear-device" id="gearShowcase" data-gear="0">
-        <div class="gear-header">
-          <span class="gear-device-tag">Primary Machine</span>
-          <h3 class="gear-device-name">ASUS Gaming V16</h3>
-        </div>
-
-        <div class="gear-device-visual" id="gearVisual">
-          <div class="gear-glow" aria-hidden="true"></div>
-          <div class="gear-img-frame" id="gearTiltTarget">
-            <picture>
-              <source type="image/webp" srcset="assets/asus-gaming-v16.webp">
-              <img src="assets/asus-gaming-v16.jpg" alt="ASUS Gaming V16 laptop used for video editing in DaVinci Resolve" width="1200" height="630" loading="lazy" decoding="async">
-            </picture>
-          </div>
-        </div>
-
-        <ul class="gear-specs" aria-label="ASUS Gaming V16 specifications">
-          <li class="gear-chip" style="--c:0">
-            <span class="gear-chip-label">GPU</span>
-            <span class="gear-chip-value">NVIDIA RTX 4050, 6GB GDDR6</span>
-          </li>
-          <li class="gear-chip" style="--c:1">
-            <span class="gear-chip-label">CPU</span>
-            <span class="gear-chip-value">Intel Core 5 210H, 8C / 12T</span>
-          </li>
-          <li class="gear-chip" style="--c:2">
-            <span class="gear-chip-label">Memory</span>
-            <span class="gear-chip-value">16GB DDR5 5200MHz</span>
-          </li>
-          <li class="gear-chip" style="--c:3">
-            <span class="gear-chip-label">Storage</span>
-            <span class="gear-chip-value">512GB PCIe 4.0 NVMe SSD</span>
-          </li>
-          <li class="gear-chip" style="--c:4">
-            <span class="gear-chip-label">Display</span>
-            <span class="gear-chip-value">16″ FHD+ 144Hz, 100% sRGB</span>
-          </li>
-          <li class="gear-chip" style="--c:5">
-            <span class="gear-chip-label">Cooling</span>
-            <span class="gear-chip-value">Dual-Fan Cooling</span>
-          </li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== LET'S CONNECT ===== -->
-  <div class="section-divider" aria-hidden="true"></div>
-  <section class="section section--connect" id="connect">
-    <div class="section-header reveal">
-      <span class="section-label">Let's Connect</span>
-      <h2 class="section-title">Say hello</h2>
-    </div>
-
-    <div class="connect-grid">
-
-      <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--linkedin" id="connectLinkedin">
-        <span class="connect-card-glow" aria-hidden="true"></span>
-        <div class="connect-card-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </div>
-        <div class="connect-card-content">
-          <span class="connect-card-name">LinkedIn</span>
-          <span class="connect-card-desc">Connect with me on LinkedIn</span>
-        </div>
-        <div class="connect-card-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </div>
-      </a>
-
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--instagram" id="connectInstagram">
-        <span class="connect-card-glow" aria-hidden="true"></span>
-        <div class="connect-card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle></svg>
-        </div>
-        <div class="connect-card-content">
-          <span class="connect-card-name">Instagram</span>
-          <span class="connect-card-desc">Behind the scenes on Instagram</span>
-        </div>
-        <div class="connect-card-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </div>
-      </a>
-
-      <!-- GitHub -->
-      <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="connect-card connect-card--github" id="connectGithub">
-        <span class="connect-card-glow" aria-hidden="true"></span>
-        <div class="connect-card-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </div>
-        <div class="connect-card-content">
-          <span class="connect-card-name">GitHub</span>
-          <span class="connect-card-desc">Code &amp; builds on GitHub</span>
-        </div>
-        <div class="connect-card-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </div>
-      </a>
-
-    </div>
-  </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-brand">
+      <div>
         <div class="footer-name">alok<span>.</span></div>
         <p class="footer-tagline">editing videos &amp; sketching things since way back.</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle></svg>
-        </a>
-        <a href="#hero" class="footer-icon-link footer-top-btn" aria-label="Back to top">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
-        </a>
+        <a href="https://github.com/alok16r" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a href="https://www.linkedin.com/in/alok-8b5a272b9" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.instagram.com/atpx_studio?stkn=MThiaDExcWttMGZ3YQ==" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><circle cx="12" cy="12" r="5"></circle><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"></circle></svg></a>
+        <a href="#hero" class="footer-icon-link" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></a>
       </div>
     </div>
   </footer>
