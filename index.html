@@ -6,14 +6,103 @@
   <title>Alok — Video Editor &amp; Sketch Artist</title>
   <meta name="description" content="I'm Alok. I edit videos and sketch things I love. 8 years of editing, 500+ videos, 5M+ views. This is my creative space.">
   <meta name="theme-color" content="#06060b">
+  <link rel="canonical" href="https://bio-verse.onrender.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alok — Creative Space">
+  <meta property="og:url" content="https://bio-verse.onrender.com/">
+  <meta property="og:title" content="Alok — Video Editor &amp; Sketch Artist">
+  <meta property="og:description" content="8 years of video editing in DaVinci Resolve, 500+ videos, 5M+ views, and a gallery of hand-drawn sketches.">
+  <meta property="og:image" content="https://bio-verse.onrender.com/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Alok — Video Editor & Sketch Artist portfolio preview">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alok — Video Editor &amp; Sketch Artist">
+  <meta name="twitter:description" content="8 years of video editing in DaVinci Resolve, 500+ videos, 5M+ views, and hand-drawn sketches.">
+  <meta name="twitter:image" content="https://bio-verse.onrender.com/assets/og-preview.jpg">
+  <meta name="twitter:image:alt" content="Alok — Video Editor & Sketch Artist portfolio preview">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts (non-blocking with swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="animations.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <!-- Critical above-the-fold CSS for instant LCP & zero CLS -->
+  <style>
+    @font-face{font-family:'Instrument Serif Fallback';src:local('Georgia'),local('Times New Roman'),local('Times');size-adjust:78%;ascent-override:118%;descent-override:28%;line-gap-override:0%}
+    @font-face{font-family:'Inter Fallback';src:local('Arial'),local('Segoe UI'),local('Helvetica Neue');size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+    :root{--bg-primary:#06060b;--text-primary:#f4f4f8;--text-secondary:#b5b4cc;--text-muted:#8b8aa6;--accent-cyan:#38bdf8;--accent-soft:#c4b5fd;--border-glass:rgba(255,255,255,.08);--accent-gradient:linear-gradient(135deg,#a78bfa 0%,#6366f1 52%,#38bdf8 100%);--accent-gradient-hero:linear-gradient(125deg,#c4b5fd 0%,#818cf8 50%,#38bdf8 100%);--font-display:'Instrument Serif','Instrument Serif Fallback',Georgia,serif;--font-sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;--text-xs:clamp(.72rem,.7rem + .12vw,.8rem);--text-sm:clamp(.84rem,.82rem + .14vw,.92rem);--text-base:clamp(.95rem,.92rem + .18vw,1.05rem);--text-h1:clamp(3rem,1.8rem + 6.4vw,6.4rem);--container-px:clamp(1.125rem,4vw,2.5rem);--nav-height:68px;--radius-lg:22px;--radius-pill:999px}
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{background:#06060b;color-scheme:dark}
+    body{font-family:var(--font-sans);font-size:var(--text-base);background:#06060b;color:var(--text-primary);line-height:1.65;overflow-x:clip}
+    a{color:var(--accent-soft);text-decoration:none}
+    .skip-link{position:fixed;top:-100px;left:1rem}
+    .site-header{position:fixed;top:0;left:0;right:0;z-index:100;padding-top:env(safe-area-inset-top,0px)}
+    .nav{width:100%;min-height:var(--nav-height);padding:.75rem var(--container-px);display:flex;justify-content:space-between;align-items:center;gap:1rem;background:rgba(6,6,11,.45)}
+    .nav-logo{font-family:var(--font-display);font-size:clamp(1.55rem,1.35rem + .6vw,1.85rem);font-style:italic;color:var(--text-primary);line-height:1;min-height:44px;display:inline-flex;align-items:center}
+    .nav-logo span{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .nav-links{display:flex;align-items:center;gap:clamp(1.25rem,2.5vw,2.25rem);list-style:none}
+    .nav-links a{color:var(--text-secondary);font-size:var(--text-sm);font-weight:500}
+    .nav-actions{display:flex;align-items:center;gap:.35rem}
+    .nav-icon-link,.nav-hamburger{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);background:transparent;border:1px solid transparent;border-radius:var(--radius-pill)}
+    .nav-icon-link svg{width:19px;height:19px}
+    .nav-hamburger{display:none;flex-direction:column;gap:5px}
+    .nav-hamburger span{display:block;width:21px;height:1.75px;background:var(--text-primary);border-radius:2px}
+    @media(max-width:768px){.nav-links{display:none}.nav-hamburger{display:flex}}
+    .nav-mobile-overlay,.lightbox{position:fixed;inset:0;opacity:0;visibility:hidden;pointer-events:none}
+    .inapp-banner[hidden]{display:none}
+    .hero{min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(var(--nav-height) + env(safe-area-inset-top,0px) + 2.5rem) var(--container-px) calc(4.75rem + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
+    .hero-content{position:relative;z-index:1;max-width:820px;width:100%}
+    .hero-label{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem 1.05rem;background:rgba(139,92,246,.08);border:1px solid rgba(196,181,253,.2);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:500;color:var(--accent-soft);margin-bottom:clamp(1.35rem,3vw,2rem);letter-spacing:.12em;text-transform:uppercase}
+    .hero-label .dot{width:6px;height:6px;background:var(--accent-cyan);border-radius:50%}
+    .hero-title{font-family:var(--font-display);font-size:var(--text-h1);font-weight:400;line-height:.98;letter-spacing:-.025em;margin-bottom:clamp(1.25rem,2.8vw,1.75rem)}
+    .hero-line{display:block}
+    .hero-title .gradient-text{font-style:italic;background:var(--accent-gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding-right:.06em}
+    .hero-subtitle{font-size:clamp(.96rem,.9rem + .35vw,1.15rem);color:var(--text-secondary);max-width:500px;margin:0 auto clamp(2rem,4.5vw,3rem);line-height:1.7}
+    .hero-stats{display:inline-grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,3vw,2.25rem);width:min(100%,540px);padding:clamp(1rem,2.4vw,1.35rem) clamp(.85rem,2.5vw,1.75rem);background:rgba(255,255,255,.025);border:1px solid var(--border-glass);border-radius:var(--radius-lg)}
+    .hero-stat-number{font-family:var(--font-display);font-size:clamp(1.85rem,1.4rem + 1.8vw,2.65rem);background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+    .stat-counter::after{content:attr(data-suffix)}
+    .hero-stat-label{font-size:clamp(.65rem,.62rem + .12vw,.75rem);color:var(--text-muted);text-transform:uppercase;letter-spacing:.11em;margin-top:.3rem}
+    .scroll-indicator{position:absolute;bottom:calc(1.1rem + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:.45rem;color:var(--text-muted);font-size:.65rem;text-transform:uppercase;letter-spacing:.22em}
+  </style>
+
+  <!-- Full Styles (non-blocking preload) -->
+  <link rel="preload" as="style" href="style.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="animations.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+  </noscript>
+
+  <!-- Structured Data (Person) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alok",
+      "url": "https://bio-verse.onrender.com/",
+      "jobTitle": "Video Editor & Sketch Artist",
+      "description": "Video editor working in DaVinci Resolve with 8 years of editing experience, 500+ videos, and 5M+ views, and a sketch artist.",
+      "knowsAbout": ["Video Editing", "DaVinci Resolve", "Sketching"],
+      "sameAs": [
+        "https://github.com/alok16r",
+        "https://www.linkedin.com/in/alok-8b5a272b9",
+        "https://www.instagram.com/atpx_studio"
+      ]
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ===== ATMOSPHERIC BACKGROUND LAYERS (CSS ONLY) ===== -->
   <div class="ambient-glows" aria-hidden="true">
@@ -261,175 +350,250 @@
 
       <button type="button" class="sketch-card sketch-card--new" data-index="0" aria-label="View newest sketch: Doctor Doom ink drawing (1 of 25)">
         <span class="sketch-badge" aria-hidden="true">New</span>
-        <img src="Sketchs/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="1222" height="1600" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/sketch-2026-12-19.webp">
+          <img src="Sketchs/thumbs/sketch-2026-12-19.jpg" data-full-webp="Sketchs/full/sketch-2026-12-19.webp" data-full-jpg="Sketchs/full/sketch-2026-12-19.jpg" alt="Ink sketch of Doctor Doom on lined notebook paper" width="600" height="786" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="1" aria-label="View sketch 2 of 25">
-        <img src="Sketchs/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="2824" height="2168" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182625.webp">
+          <img src="Sketchs/thumbs/IMG_20260914_182625.jpg" data-full-webp="Sketchs/full/IMG_20260914_182625.webp" data-full-jpg="Sketchs/full/IMG_20260914_182625.jpg" alt="Hand-drawn pencil sketch 2 by Alok" width="600" height="461" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="2" aria-label="View sketch 3 of 25">
-        <img src="Sketchs/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="2238" height="2132" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_182603.webp">
+          <img src="Sketchs/thumbs/IMG_20260914_182603.jpg" data-full-webp="Sketchs/full/IMG_20260914_182603.webp" data-full-jpg="Sketchs/full/IMG_20260914_182603.jpg" alt="Hand-drawn pencil sketch 3 by Alok" width="600" height="572" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="3" aria-label="View sketch 4 of 25">
-        <img src="Sketchs/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="2342" height="2560" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260914_181804.webp">
+          <img src="Sketchs/thumbs/IMG_20260914_181804.jpg" data-full-webp="Sketchs/full/IMG_20260914_181804.webp" data-full-jpg="Sketchs/full/IMG_20260914_181804.jpg" alt="Hand-drawn pencil sketch 4 by Alok" width="600" height="656" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="4" aria-label="View sketch 5 of 25">
-        <img src="Sketchs/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="3072" height="4096" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260915_222841.webp">
+          <img src="Sketchs/thumbs/IMG_20260915_222841.jpg" data-full-webp="Sketchs/full/IMG_20260915_222841.webp" data-full-jpg="Sketchs/full/IMG_20260915_222841.jpg" alt="Hand-drawn pencil sketch 5 by Alok" width="600" height="800" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="5" aria-label="View sketch 6 of 25">
-        <img src="Sketchs/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="3072" height="2812" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260516_204227.webp">
+          <img src="Sketchs/thumbs/IMG_20260516_204227.jpg" data-full-webp="Sketchs/full/IMG_20260516_204227.webp" data-full-jpg="Sketchs/full/IMG_20260516_204227.jpg" alt="Hand-drawn pencil sketch 6 by Alok" width="600" height="549" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="6" aria-label="View sketch 7 of 25">
-        <img src="Sketchs/IMG_20260513_231609_646.webp" alt="Hand-drawn pencil sketch 7 by Alok" width="2196" height="2196" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231609_646.webp">
+          <img src="Sketchs/thumbs/IMG_20260513_231609_646.jpg" data-full-webp="Sketchs/full/IMG_20260513_231609_646.webp" data-full-jpg="Sketchs/full/IMG_20260513_231609_646.jpg" alt="Hand-drawn pencil sketch 7 by Alok" width="600" height="600" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="7" aria-label="View sketch 8 of 25">
-        <img src="Sketchs/IMG_20260513_231401_096.webp" alt="Hand-drawn pencil sketch 8 by Alok" width="2610" height="2610" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260513_231401_096.webp">
+          <img src="Sketchs/thumbs/IMG_20260513_231401_096.jpg" data-full-webp="Sketchs/full/IMG_20260513_231401_096.webp" data-full-jpg="Sketchs/full/IMG_20260513_231401_096.jpg" alt="Hand-drawn pencil sketch 8 by Alok" width="600" height="600" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="8" aria-label="View sketch 9 of 25">
-        <img src="Sketchs/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="2472" height="3294" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260512_181804.webp">
+          <img src="Sketchs/thumbs/IMG_20260512_181804.jpg" data-full-webp="Sketchs/full/IMG_20260512_181804.webp" data-full-jpg="Sketchs/full/IMG_20260512_181804.jpg" alt="Hand-drawn pencil sketch 9 by Alok" width="600" height="800" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="9" aria-label="View sketch 10 of 25">
-        <img src="Sketchs/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="3770" height="2768" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_215423.webp">
+          <img src="Sketchs/thumbs/IMG_20260504_215423.jpg" data-full-webp="Sketchs/full/IMG_20260504_215423.webp" data-full-jpg="Sketchs/full/IMG_20260504_215423.jpg" alt="Hand-drawn pencil sketch 10 by Alok" width="600" height="441" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="10" aria-label="View sketch 11 of 25">
-        <img src="Sketchs/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="2928" height="3218" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260504_171132.webp">
+          <img src="Sketchs/thumbs/IMG_20260504_171132.jpg" data-full-webp="Sketchs/full/IMG_20260504_171132.webp" data-full-jpg="Sketchs/full/IMG_20260504_171132.jpg" alt="Hand-drawn pencil sketch 11 by Alok" width="600" height="659" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="11" aria-label="View sketch 12 of 25">
-        <img src="Sketchs/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="3072" height="4096" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260502130015.webp">
+          <img src="Sketchs/thumbs/IMG20260502130015.jpg" data-full-webp="Sketchs/full/IMG20260502130015.webp" data-full-jpg="Sketchs/full/IMG20260502130015.jpg" alt="Hand-drawn pencil sketch 12 by Alok" width="600" height="800" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="12" aria-label="View sketch 13 of 25">
-        <img src="Sketchs/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="2770" height="2922" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260423_221858.webp">
+          <img src="Sketchs/thumbs/IMG_20260423_221858.jpg" data-full-webp="Sketchs/full/IMG_20260423_221858.webp" data-full-jpg="Sketchs/full/IMG_20260423_221858.jpg" alt="Hand-drawn pencil sketch 13 by Alok" width="600" height="633" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="13" aria-label="View sketch 14 of 25">
-        <img src="Sketchs/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="2926" height="3106" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260420_210725.webp">
+          <img src="Sketchs/thumbs/IMG_20260420_210725.jpg" data-full-webp="Sketchs/full/IMG_20260420_210725.webp" data-full-jpg="Sketchs/full/IMG_20260420_210725.jpg" alt="Hand-drawn pencil sketch 14 by Alok" width="600" height="637" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="14" aria-label="View sketch 15 of 25">
-        <img src="Sketchs/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="3072" height="3014" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260414_170052.webp">
+          <img src="Sketchs/thumbs/IMG_20260414_170052.jpg" data-full-webp="Sketchs/full/IMG_20260414_170052.webp" data-full-jpg="Sketchs/full/IMG_20260414_170052.jpg" alt="Hand-drawn pencil sketch 15 by Alok" width="600" height="589" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="15" aria-label="View sketch 16 of 25">
-        <img src="Sketchs/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="2756" height="3664" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260410_110602.webp">
+          <img src="Sketchs/thumbs/IMG_20260410_110602.jpg" data-full-webp="Sketchs/full/IMG_20260410_110602.webp" data-full-jpg="Sketchs/full/IMG_20260410_110602.jpg" alt="Hand-drawn pencil sketch 16 by Alok" width="600" height="798" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="16" aria-label="View sketch 17 of 25">
-        <img src="Sketchs/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="2685" height="3214" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260408_213535.webp">
+          <img src="Sketchs/thumbs/IMG_20260408_213535.jpg" data-full-webp="Sketchs/full/IMG_20260408_213535.webp" data-full-jpg="Sketchs/full/IMG_20260408_213535.jpg" alt="Hand-drawn pencil sketch 17 by Alok" width="600" height="718" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="17" aria-label="View sketch 18 of 25">
-        <img src="Sketchs/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="2082" height="2200" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_210240.webp">
+          <img src="Sketchs/thumbs/IMG_20260404_210240.jpg" data-full-webp="Sketchs/full/IMG_20260404_210240.webp" data-full-jpg="Sketchs/full/IMG_20260404_210240.jpg" alt="Hand-drawn pencil sketch 18 by Alok" width="600" height="634" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="18" aria-label="View sketch 19 of 25">
-        <img src="Sketchs/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="2011" height="2147" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260404_204401.webp">
+          <img src="Sketchs/thumbs/IMG_20260404_204401.jpg" data-full-webp="Sketchs/full/IMG_20260404_204401.webp" data-full-jpg="Sketchs/full/IMG_20260404_204401.jpg" alt="Hand-drawn pencil sketch 19 by Alok" width="600" height="641" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="19" aria-label="View sketch 20 of 25">
-        <img src="Sketchs/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="2072" height="2764" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260401_231011.webp">
+          <img src="Sketchs/thumbs/IMG_20260401_231011.jpg" data-full-webp="Sketchs/full/IMG_20260401_231011.webp" data-full-jpg="Sketchs/full/IMG_20260401_231011.jpg" alt="Hand-drawn pencil sketch 20 by Alok" width="600" height="800" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="20" aria-label="View sketch 21 of 25">
-        <img src="Sketchs/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="2544" height="2643" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260302_015250.webp">
+          <img src="Sketchs/thumbs/IMG_20260302_015250.jpg" data-full-webp="Sketchs/full/IMG_20260302_015250.webp" data-full-jpg="Sketchs/full/IMG_20260302_015250.jpg" alt="Hand-drawn pencil sketch 21 by Alok" width="600" height="623" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="21" aria-label="View sketch 22 of 25">
-        <img src="Sketchs/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="2190" height="2657" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260320230709.webp">
+          <img src="Sketchs/thumbs/IMG20260320230709.jpg" data-full-webp="Sketchs/full/IMG20260320230709.webp" data-full-jpg="Sketchs/full/IMG20260320230709.jpg" alt="Hand-drawn pencil sketch 22 by Alok" width="600" height="728" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="22" aria-label="View sketch 23 of 25">
-        <img src="Sketchs/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="3072" height="4096" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG20260304225316.webp">
+          <img src="Sketchs/thumbs/IMG20260304225316.jpg" data-full-webp="Sketchs/full/IMG20260304225316.webp" data-full-jpg="Sketchs/full/IMG20260304225316.jpg" alt="Hand-drawn pencil sketch 23 by Alok" width="600" height="800" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="23" aria-label="View sketch 24 of 25">
-        <img src="Sketchs/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="2066" height="1486" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/20260216_134549.webp">
+          <img src="Sketchs/thumbs/20260216_134549.jpg" data-full-webp="Sketchs/full/20260216_134549.webp" data-full-jpg="Sketchs/full/20260216_134549.jpg" alt="Hand-drawn pencil sketch 24 by Alok" width="600" height="432" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
       </button>
 
       <button type="button" class="sketch-card" data-index="24" aria-label="View sketch 25 of 25">
-        <img src="Sketchs/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="1966" height="2301" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/webp" srcset="Sketchs/thumbs/IMG_20260110_225734_178.webp">
+          <img src="Sketchs/thumbs/IMG_20260110_225734_178.jpg" data-full-webp="Sketchs/full/IMG_20260110_225734_178.webp" data-full-jpg="Sketchs/full/IMG_20260110_225734_178.jpg" alt="Hand-drawn pencil sketch 25 by Alok" width="600" height="702" loading="lazy" decoding="async">
+        </picture>
         <span class="sketch-expand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </span>
@@ -458,7 +622,7 @@
 
     <div class="lightbox-stage" id="lightboxStage">
       <div class="lightbox-img-wrap" id="lightboxImgWrap">
-        <img src="" alt="" id="lightboxImg" draggable="false">
+        <img alt="" id="lightboxImg" width="1200" height="1200" draggable="false" hidden>
       </div>
     </div>
 
@@ -487,7 +651,10 @@
         <div class="gear-device-visual" id="gearVisual">
           <div class="gear-glow" aria-hidden="true"></div>
           <div class="gear-img-frame" id="gearTiltTarget">
-            <img src="assets/asus-gaming-v16.jpg" alt="ASUS Gaming V16 laptop used for video editing in DaVinci Resolve" width="1200" height="630" loading="lazy" decoding="async">
+            <picture>
+              <source type="image/webp" srcset="assets/asus-gaming-v16.webp">
+              <img src="assets/asus-gaming-v16.jpg" alt="ASUS Gaming V16 laptop used for video editing in DaVinci Resolve" width="1200" height="630" loading="lazy" decoding="async">
+            </picture>
           </div>
         </div>
 
@@ -604,6 +771,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

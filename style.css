@@ -1,3 +1,22 @@
+/* ===== METRIC-MATCHED FONT FALLBACKS (ZERO CLS ON SWAP) ===== */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Times');
+  size-adjust: 78%;
+  ascent-override: 118%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 /* ===== DESIGN TOKENS ===== */
 :root {
   /* Dark cinematic surfaces */
@@ -24,18 +43,9 @@
   --accent-gradient: linear-gradient(135deg, #a78bfa 0%, #6366f1 52%, #38bdf8 100%);
   --accent-gradient-hero: linear-gradient(125deg, #c4b5fd 0%, #818cf8 50%, #38bdf8 100%);
 
-  /* Legacy aliases kept for phased refactor */
-  --neon-purple: var(--accent);
-  --neon-blue: var(--accent-indigo);
-  --neon-cyan: var(--accent-cyan);
-  --neon-magenta: #a78bfa;
-  --electric-violet: var(--accent);
-
   /* Typography */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: var(--font-display);
-  --font-body: var(--font-sans);
+  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Fluid type scale */
   --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.8rem);
@@ -67,7 +77,6 @@
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.55);
   --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
-  --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.2);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -188,9 +197,20 @@ button {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  background-image: url('assets/grain.png');
   background-repeat: repeat;
+  background-size: 96px 96px;
+}
+
+@media (max-width: 768px) {
+  .film-grain {
+    display: none;
+  }
+  .ambient-glow--2,
+  .ambient-glow--3 {
+    display: none;
+  }
 }
 
 main,
@@ -720,6 +740,13 @@ main,
   scroll-margin-top: calc(var(--nav-height) + 12px);
 }
 
+#sketches,
+#gear,
+#connect {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 .section-header {
   text-align: center;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -1118,17 +1145,20 @@ main,
               box-shadow 0.35s ease;
 }
 
-/* Skeleton shimmer overlay (GPU transform) */
+/* Skeleton shimmer overlay (GPU transform, active only while card is in view & loading) */
 .sketch-card::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.06) 50%, transparent 75%);
   transform: translateX(-100%);
-  animation: skeletonShimmer 1.5s ease-in-out infinite;
   z-index: 1;
   pointer-events: none;
   transition: opacity 0.35s ease;
+}
+
+.sketch-card.visible:not(.is-loaded)::before {
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
 }
 
 .sketch-card.is-loaded::before {
@@ -1139,6 +1169,10 @@ main,
 .sketch-card.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.sketch-card picture {
+  display: block;
 }
 
 .sketch-card img {
@@ -1568,6 +1602,10 @@ main,
 
 .gear-img-frame.is-tilting {
   transition: transform 0.14s ease-out;
+}
+
+.gear-img-frame picture {
+  display: block;
 }
 
 .gear-img-frame img {
@@ -2154,7 +2192,25 @@ main,
   transform: scale(0.92);
 }
 
-/* ===== UTILITY ===== */
+/* ===== UTILITY & ACCESSIBILITY ===== */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10001;
+  padding: 0.75rem 1.25rem;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-pill);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

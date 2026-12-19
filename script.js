@@ -21,8 +21,15 @@
 
   // Pointer & motion capabilities
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const isMobile = !isFinePointer || window.innerWidth < 768;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsWebP = (() => {
+    try {
+      const c = document.createElement('canvas');
+      return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    } catch (e) {
+      return true;
+    }
+  })();
 
   // ===== BODY SCROLL LOCK (iOS-safe) =====
   let lockedScrollY = 0;
@@ -67,7 +74,7 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    updateProgress();
+    onScroll();
   }
 
   // ===== HERO REVEAL & SUBTLE PARALLAX =====
@@ -284,58 +291,40 @@
     journeyObserver.observe(timeline);
   }
 
-  // ===== SAFETY FALLBACK =====
+  // ===== SAFETY FALLBACK (batched read -> write, zero forced reflow) =====
   function setupFallback() {
     setTimeout(() => {
-      document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
-          el.classList.add('visible');
-        }
-      });
-
-      document.querySelectorAll('.sketch-card:not(.visible)').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
-          card.classList.add('visible');
-        }
+      const vh = window.innerHeight + 100;
+      const toReveal = [];
+      document.querySelectorAll('.reveal:not(.visible), .sketch-card:not(.visible), .gear-device:not(.visible), .connect-card:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < vh) toReveal.push(el);
       });
 
       const journeySteps = document.querySelectorAll('.journey-step:not(.visible)');
-      if (journeySteps.length > 0) {
-        const timeline = document.getElementById('journeyTimeline');
-        if (timeline) {
-          const rect = timeline.getBoundingClientRect();
-          if (rect.top < window.innerHeight + 100) {
-            journeySteps.forEach((step, i) => {
-              setTimeout(() => step.classList.add('visible'), i * 150);
-            });
-          }
-        }
+      const timeline = journeySteps.length > 0 ? document.getElementById('journeyTimeline') : null;
+      const showJourney = timeline && timeline.getBoundingClientRect().top < vh;
+
+      toReveal.forEach(el => el.classList.add('visible'));
+
+      if (showJourney) {
+        const progressLine = document.getElementById('journeyProgressLine');
+        journeySteps.forEach((step, i) => {
+          setTimeout(() => step.classList.add('visible'), i * 150);
+        });
+        if (progressLine) progressLine.style.transform = 'scaleY(1)';
       }
-
-      document.querySelectorAll('.gear-device:not(.visible)').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
-          card.classList.add('visible');
-        }
-      });
-
-      document.querySelectorAll('.connect-card:not(.visible)').forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
-          card.classList.add('visible');
-        }
-      });
-    }, 2000);
+    }, 2200);
   }
 
   // ===== LIGHTBOX (Swipe, Pinch-to-Zoom, Double-Tap, Preload, Focus Trap) =====
   const sketchCards = Array.from(document.querySelectorAll('.sketch-card'));
   const sketchItems = sketchCards.map((card) => {
     const img = card.querySelector('img');
+    const fullSrc = img
+      ? (supportsWebP ? (img.dataset.fullWebp || img.dataset.fullJpg) : (img.dataset.fullJpg || img.dataset.fullWebp)) || img.getAttribute('src')
+      : '';
     return {
-      src: img ? (img.dataset.full || img.currentSrc || img.getAttribute('src')) : '',
+      src: fullSrc,
       alt: img ? img.alt : 'Sketch'
     };
   });
@@ -414,6 +403,7 @@
   function setLightboxSlide(index) {
     const item = sketchItems[index];
     if (!item) return;
+    lightboxImg.hidden = false;
     lightboxImg.src = item.src;
     lightboxImg.alt = item.alt;
     lightboxCounter.textContent = `${index + 1} / ${sketchItems.length}`;
@@ -448,6 +438,7 @@
     setTimeout(() => {
       if (!lightbox.classList.contains('active')) {
         lightboxImg.removeAttribute('src');
+        lightboxImg.hidden = true;
       }
     }, 300);
   }
@@ -709,9 +700,9 @@
         if (entry.isIntersecting) {
           const target = entry.target;
           const endValue = parseInt(target.getAttribute('data-target'), 10) || 0;
-          const duration = 1700;
+          const duration = 1400;
           let startTime = null;
-          target.textContent = '0';
+          let lastVal = -1;
 
           function easeOutExpo(x) {
             return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
@@ -721,10 +712,13 @@
             if (!startTime) startTime = currentTime;
             const progress = Math.min((currentTime - startTime) / duration, 1);
             const currentVal = Math.round(easeOutExpo(progress) * endValue);
-            target.textContent = String(currentVal);
+            if (currentVal !== lastVal) {
+              lastVal = currentVal;
+              target.textContent = String(currentVal);
+            }
             if (progress < 1) {
               requestAnimationFrame(animate);
-            } else {
+            } else if (lastVal !== endValue) {
               target.textContent = String(endValue);
             }
           }
